@@ -71,7 +71,11 @@ async function showLoggedInTeacher() {
 }
 
 async function continueAfterGate() {
-    if (sessionStorage.getItem('eduplan_gate_passed') !== 'true') {
+    const gatePassed = localStorage.getItem('eduplan_gate_passed') === 'true';
+    const gateToken = localStorage.getItem('eduplan_admin_gate_token');
+    if (!gatePassed || !gateToken) {
+        localStorage.removeItem('eduplan_gate_passed');
+        localStorage.removeItem('eduplan_admin_gate_token');
         showStage('gate-step');
         return;
     }
@@ -104,8 +108,8 @@ export async function initAuth() {
             if (error) throw error;
             if (!data) throw new Error('Senha geral incorreta.');
 
-            sessionStorage.setItem('eduplan_gate_passed', 'true');
-            sessionStorage.setItem('eduplan_admin_gate_token', data);
+            localStorage.setItem('eduplan_gate_passed', 'true');
+            localStorage.setItem('eduplan_admin_gate_token', data);
             document.getElementById('gate-password').value = '';
             await continueAfterGate();
         } catch (error) {
@@ -157,7 +161,7 @@ export async function initAuth() {
         const avatarKey = availableAvatars.some(option => option.key === selectedAvatarKey)
             ? selectedAvatarKey
             : getDefaultTeacherAvatarKey(subjects);
-        const gateToken = sessionStorage.getItem('eduplan_admin_gate_token');
+        const gateToken = localStorage.getItem('eduplan_admin_gate_token');
 
         if (!gateToken) {
             showStage('gate-step');
@@ -195,7 +199,8 @@ export async function initAuth() {
             });
             if (error) throw error;
 
-            sessionStorage.removeItem('eduplan_admin_gate_token');
+            localStorage.removeItem('eduplan_admin_gate_token');
+            localStorage.removeItem('eduplan_gate_passed');
             registerForm.reset();
             document.getElementById('register-avatar-key').value = '';
             renderRegisterAvatarPicker();
@@ -298,6 +303,8 @@ export async function initAuth() {
 
 export async function logout() {
     await supabase.auth.signOut();
+    localStorage.removeItem('eduplan_gate_passed');
+    localStorage.removeItem('eduplan_admin_gate_token');
     sessionStorage.removeItem('eduplan_gate_passed');
     sessionStorage.removeItem('eduplan_admin_gate_token');
     location.reload();
