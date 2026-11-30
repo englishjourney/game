@@ -1,4 +1,4 @@
-import { initAuth, logout } from './auth.js';
+import { initAuth, logout } from './auth.js?v=persistent-login-20261130';
 import { initEduPlanDashboard } from './eduplan-dashboard.js?v=single-global-search-20261122';
 import { initPlanner } from './planner.js?v=multi-copy-20261117';
 import { initUsers } from './users.js?v=users-refresh-anchor2-20261119';
