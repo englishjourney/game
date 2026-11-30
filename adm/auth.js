@@ -71,10 +71,10 @@ async function showLoggedInTeacher() {
 }
 
 async function continueAfterGate() {
+    // A autorização deste dispositivo é persistente e independente da sessão
+    // do professor. O token separado é usado somente no fluxo de cadastro.
     const gatePassed = localStorage.getItem('eduplan_gate_passed') === 'true';
-    const gateToken = localStorage.getItem('eduplan_admin_gate_token');
-    if (!gatePassed || !gateToken) {
-        localStorage.removeItem('eduplan_gate_passed');
+    if (!gatePassed) {
         localStorage.removeItem('eduplan_admin_gate_token');
         showStage('gate-step');
         return;
@@ -199,8 +199,10 @@ export async function initAuth() {
             });
             if (error) throw error;
 
+            // O token de cadastro pode ser descartado após o uso, mas a
+            // autorização deste dispositivo deve sobreviver ao cadastro e ao fechamento do app.
             localStorage.removeItem('eduplan_admin_gate_token');
-            localStorage.removeItem('eduplan_gate_passed');
+            localStorage.setItem('eduplan_gate_passed', 'true');
             registerForm.reset();
             document.getElementById('register-avatar-key').value = '';
             renderRegisterAvatarPicker();
