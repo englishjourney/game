@@ -5,5 +5,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabaseUrl = 'https://rmsmamzutvxugdbiqsrz.supabase.co';
 const supabaseKey = 'sb_publishable_hMNCps2v2Odflpq9zDt_dw_Cgb_Jcxx';
 
-// Inicializa e exporta o cliente para ser usado em outros arquivos
-export const supabase = createClient(supabaseUrl, supabaseKey);
+// A sessão do professor fica persistida no armazenamento local do navegador.
+// O refresh token é renovado automaticamente; a senha nunca é armazenada aqui.
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+    auth: {
+        storage: window.localStorage,
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+    }
+});
