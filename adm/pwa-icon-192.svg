@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#342052"/>
+      <stop offset="1" stop-color="#7040d8"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b99aff"/>
+      <stop offset="1" stop-color="#8050e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 182c-55-34-113-34-160-12v190c49-22 106-20 160 13 54-33 111-35 160-13V170c-47-22-105-22-160 12z" fill="url(#book)" stroke="#e8ddff" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M256 182v191" fill="none" stroke="#4e2b91" stroke-width="12" stroke-linecap="round"/>
+  <path d="M256 85l-112 49 112 49 112-49-112-49z" fill="#8fd0ff" stroke="#d8f1ff" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M176 145v54c45 32 115 32 160 0v-54" fill="none" stroke="#d8f1ff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M368 138v62" fill="none" stroke="#d8f1ff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="368" cy="211" r="13" fill="#ffd66e"/>
+</svg>
