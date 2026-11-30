@@ -3940,3 +3940,135 @@ dialog .markdown-preview-label { color: #6c5b91; }
     color: #716786 !important;
     -webkit-text-fill-color: #716786 !important;
 }
+
+
+/* Compact planner heading and actions on phones.
+   The planner's local search was removed in favor of the global header search;
+   reset the old three-column grid that reserved an empty first column. */
+@media (max-width: 760px) {
+    #planner-section .planner-main-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        margin: 0 0 10px !important;
+        padding: 0 !important;
+    }
+
+    #planner-section .planner-heading-copy {
+        flex: 0 0 auto !important;
+        min-width: 0 !important;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    #planner-section .planner-heading-copy h2 {
+        margin: 0 !important;
+        font-size: 1.35rem !important;
+        line-height: 1.2;
+    }
+
+    #planner-section .planner-heading-copy p {
+        margin: 2px 0 0 !important;
+        font-size: .82rem !important;
+        line-height: 1.35;
+    }
+
+    #planner-section .planner-header-controls {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #planner-section .planner-bulk-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        grid-column: auto !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    #planner-section .planner-header-controls > #btn-add-plan,
+    #planner-section .planner-bulk-actions > #btn-toggle-plan-selection,
+    #planner-section .planner-bulk-menu-wrap > #btn-planner-bulk-menu {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        grid-column: auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 38px !important;
+        height: 38px !important;
+        margin: 0 !important;
+        padding: 0 12px !important;
+        gap: 6px !important;
+        border-radius: 10px !important;
+        font-size: .78rem !important;
+        line-height: 1 !important;
+        white-space: nowrap;
+    }
+
+    #planner-section .planner-bulk-menu-wrap {
+        position: relative;
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    #planner-section > div[style*="justify-content: flex-end"] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100%;
+        margin: 0 0 8px !important;
+        padding: 0 !important;
+    }
+
+    #planner-section > div[style*="justify-content: flex-end"] > label {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 9px !important;
+        width: auto !important;
+        margin: 0 !important;
+        font-size: .8rem !important;
+        line-height: 1.2;
+    }
+
+    #planner-section > div[style*="justify-content: flex-end"] > label > .switch {
+        flex: 0 0 auto;
+    }
+
+    #planner-section #planner-results-count {
+        margin: 0 0 10px !important;
+        font-size: .78rem;
+    }
+}
+
+@media (max-width: 390px) {
+    #planner-section .planner-header-controls {
+        gap: 6px !important;
+    }
+
+    #planner-section .planner-header-controls > #btn-add-plan,
+    #planner-section .planner-bulk-actions > #btn-toggle-plan-selection,
+    #planner-section .planner-bulk-menu-wrap > #btn-planner-bulk-menu {
+        min-height: 36px !important;
+        height: 36px !important;
+        padding: 0 9px !important;
+        font-size: .73rem !important;
+    }
+}
