@@ -219,6 +219,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     initAccountRecovery();
+
+    // Abre diretamente o modal de estudos quando a URL solicitar.
+    // Exemplos: ?modal=abrir ou ?modal=flashcards
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedModal = (urlParams.get('modal') || '').trim().toLowerCase();
+    if (session && ['abrir', 'flashcards'].includes(requestedModal)) {
+        await openFlashcards();
+    }
 });
 
 function applyTheme(grade) {
