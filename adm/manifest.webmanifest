@@ -1,10 +1,10 @@
 {
-  "id": "/adm/",
+  "id": "https://eduplan-web.vercel.app/adm/",
   "name": "EduPlan | Painel do Professor",
   "short_name": "EduPlan",
   "description": "Planejamento e organização das aulas.",
-  "start_url": "./index.html?source=pwa",
-  "scope": "./",
+  "start_url": "https://eduplan-web.vercel.app/adm/index.html?source=pwa",
+  "scope": "https://eduplan-web.vercel.app/adm/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -20,13 +20,13 @@
   ],
   "icons": [
     {
-      "src": "./pwa-icon-192.svg",
+      "src": "https://eduplan-web.vercel.app/adm/pwa-icon-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./pwa-icon-512.svg",
+      "src": "https://eduplan-web.vercel.app/adm/pwa-icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
