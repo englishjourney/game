@@ -1,0 +1,195 @@
+/* Planilha consolidada de notas por turma */
+#users-section .team-view-grades-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border: 1px solid #c9b7e9;
+    border-radius: 10px;
+    background: #f7f3fc;
+    color: #35215f;
+    font-size: .8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+#users-section .team-view-grades-button:hover {
+    background: #eee8fa;
+}
+#users-section .team-view-grades-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.team-all-grades-dialog {
+    width: min(96vw, 1240px);
+    max-width: 1240px;
+    max-height: min(90vh, 900px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e3d9f1;
+    border-radius: 18px;
+    color: #211744;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(24, 13, 48, .28);
+}
+.team-all-grades-dialog::backdrop {
+    background: rgba(19, 12, 35, .64);
+    backdrop-filter: blur(4px);
+}
+.team-all-grades-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: min(90vh, 900px);
+    padding: 18px;
+}
+.team-all-grades-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.team-all-grades-header small {
+    color: #79649f;
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+}
+.team-all-grades-header h3 {
+    margin: 4px 0;
+    color: #24134f;
+    font-size: 1.25rem;
+}
+.team-all-grades-header p {
+    margin: 0;
+    color: #655783;
+    font-size: .86rem;
+}
+.team-all-grades-close {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #e3d9f1;
+    border-radius: 11px;
+    background: #f7f3fc;
+    color: #35215f;
+    cursor: pointer;
+}
+.team-all-grades-scroll {
+    min-height: 120px;
+    max-height: 64vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #e4ddef;
+    border-radius: 12px;
+}
+.team-all-grades-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .78rem;
+    white-space: nowrap;
+}
+.team-all-grades-table th,
+.team-all-grades-table td {
+    padding: 9px 10px;
+    border-right: 1px solid #eee8f5;
+    border-bottom: 1px solid #eee8f5;
+    text-align: center;
+}
+.team-all-grades-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #eee8f8;
+    color: #35215f;
+    font-weight: 850;
+}
+.team-all-grades-table thead tr:nth-child(2) th {
+    top: 37px;
+    background: #f7f3fc;
+}
+.team-all-grades-table thead th:first-child {
+    left: 0;
+    z-index: 4;
+    min-width: 165px;
+    text-align: left;
+    background: #e8def6;
+}
+.team-all-grades-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 165px;
+    background: #faf8fd;
+    color: #24134f;
+    text-align: left;
+    font-weight: 850;
+}
+.team-all-grades-table tbody td {
+    min-width: 82px;
+    color: #211744;
+    font-weight: 700;
+}
+.team-all-grades-table tbody tr:nth-child(even) td {
+    background: #fcfbfe;
+}
+.team-grade-empty {
+    color: #a59ab8;
+}
+.team-all-grades-hint {
+    flex: 0 0 auto;
+    margin: 10px 2px 14px;
+    color: #716487;
+    font-size: .78rem;
+}
+.team-all-grades-status {
+    min-height: 120px;
+    display: grid;
+    place-items: center;
+    color: #51466f;
+    text-align: center;
+}
+.team-all-grades-shell footer {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+}
+@media (max-width: 640px) {
+    #users-section .team-view-grades-button {
+        max-width: 100%;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        font-size: .75rem;
+    }
+    .team-all-grades-dialog {
+        width: 96vw;
+        max-height: 92vh;
+        border-radius: 15px;
+    }
+    .team-all-grades-shell {
+        max-height: 92vh;
+        padding: 13px;
+    }
+    .team-all-grades-scroll {
+        max-height: 68vh;
+    }
+    .team-all-grades-table {
+        font-size: .72rem;
+    }
+    .team-all-grades-table th,
+    .team-all-grades-table td {
+        padding: 8px;
+    }
+    .team-all-grades-table tbody th,
+    .team-all-grades-table thead th:first-child {
+        min-width: 135px;
+    }
+}
