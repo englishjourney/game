@@ -1112,7 +1112,7 @@ function renderExpiredNotification(notification) {
     reminderBubbleTimeout = setTimeout(() => {
         bubble.classList.add('hidden');
         reminderBubbleTimeout = null;
-    }, 2000);
+    }, 6000);
 }
 
 async function checkRemindersStatus(options = {}) {
