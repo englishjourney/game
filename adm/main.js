@@ -1066,7 +1066,49 @@ function renderExpiredNotification(notification) {
     if (details) bubble.append(description);
     bubble.append(meta, actions);
 
-    // O balão fica visível por apenas 2 segundos.
+    // No mobile, o aviso funciona como um banner push: tocar abre a lista completa.
+    if (!bubble.dataset.mobileBannerBound) {
+        bubble.dataset.mobileBannerBound = 'true';
+        bubble.addEventListener('click', event => {
+            if (!window.matchMedia('(max-width: 760px)').matches) return;
+            if (Date.now() < Number(bubble.dataset.ignoreClickUntil || 0)) return;
+            if (event.target.closest('button')) return;
+
+            if (reminderBubbleTimeout) {
+                clearTimeout(reminderBubbleTimeout);
+                reminderBubbleTimeout = null;
+            }
+            bubble.classList.add('hidden');
+            const remindersNavBtn = document.querySelector('[data-target="reminders-section"]');
+            if (remindersNavBtn) remindersNavBtn.click();
+        });
+
+        let swipeStartX = null;
+        bubble.addEventListener('pointerdown', event => {
+            if (!window.matchMedia('(max-width: 760px)').matches) return;
+            swipeStartX = event.clientX;
+        });
+        bubble.addEventListener('pointerup', event => {
+            if (!window.matchMedia('(max-width: 760px)').matches || swipeStartX === null) return;
+            const deltaX = event.clientX - swipeStartX;
+            swipeStartX = null;
+            if (Math.abs(deltaX) < 45) return;
+
+            bubble.dataset.ignoreClickUntil = String(Date.now() + 500);
+            if (reminderBubbleTimeout) {
+                clearTimeout(reminderBubbleTimeout);
+                reminderBubbleTimeout = null;
+            }
+            bubble.classList.add('hidden');
+        });
+        bubble.addEventListener('pointercancel', () => { swipeStartX = null; });
+    }
+
+    bubble.setAttribute('role', 'button');
+    bubble.setAttribute('tabindex', '0');
+    bubble.setAttribute('aria-label', 'Notificação. Toque para abrir todas as notificações.');
+
+    // O banner desaparece automaticamente após 2 segundos, salvo interação.
     reminderBubbleTimeout = setTimeout(() => {
         bubble.classList.add('hidden');
         reminderBubbleTimeout = null;
