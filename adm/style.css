@@ -2752,3 +2752,43 @@ dialog .merge-modal-header h3 {
     .planner-card-title-line .planner-card-title { font-size: 1rem; }
     .planner-card-actions-menu { right: 0; }
 }
+
+
+/* Banner de notificação push no mobile: centralizado no topo e acima da busca. */
+@media (max-width: 760px) {
+    #reminder-chat-bubble {
+        position: fixed !important;
+        top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        z-index: 20000 !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 420px !important;
+        max-height: min(180px, 30vh);
+        overflow: hidden;
+        padding: 13px 15px;
+        border: 1px solid rgba(125, 211, 252, .48);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #1d3046, #101d2e);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, .48);
+        cursor: pointer;
+        touch-action: pan-y;
+        animation: eduplan-push-banner-in .22s ease-out;
+    }
+    #reminder-chat-bubble .reminder-chat-label { font-size: .68rem; }
+    #reminder-chat-bubble .reminder-chat-title {
+        display: block;
+        max-height: 2.8em;
+        font-size: .94rem;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+    }
+    #reminder-chat-bubble .reminder-chat-meta { font-size: .72rem; }
+    #reminder-chat-bubble .reminder-chat-actions { display: none !important; }
+}
+@keyframes eduplan-push-banner-in {
+    from { opacity: 0; transform: translate(-50%, -12px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
