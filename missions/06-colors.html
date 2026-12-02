@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#58cc02">
+    <meta name="description" content="Learn primary, secondary and tertiary colors in English with Artie.">
+    <title>Colors | EnglishJourney</title>
+    <link rel="stylesheet" href="./components/mission.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+.ej-color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0 22px;
+}
+.ej-color-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e1eaf2;
+    border-bottom: 4px solid #d4e1eb;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+.ej-color-swatch {
+    min-height: 88px;
+    background: var(--swatch, #dce6ef);
+}
+.ej-color-card-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 11px 8px 12px;
+}
+.ej-color-card-copy strong {
+    color: #243044;
+    font-size: .98rem;
+    font-weight: 1000;
+}
+.ej-color-card-copy span {
+    color: #718096;
+    font-size: .78rem;
+    font-weight: 800;
+}
+.ej-color-card-copy .ej-audio-button {
+    margin-top: 5px;
+}
+.ej-color-formula {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: #65758a;
+    font-size: .7rem;
+    font-weight: 900;
+}
+.ej-color-formula-dot {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border: 1px solid rgba(36,48,68,.12);
+    border-radius: 50%;
+}
+.ej-color-formula-plus {
+    color: #9aa8b8;
+    font-size: .85rem;
+}
+.ej-color-rule {
+    margin: 16px 0;
+    padding: 14px 15px;
+    border: 1px solid #cceafa;
+    border-radius: 14px;
+    background: #f0faff;
+    color: #385b70;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+.ej-color-rule strong { color: #176f9f; }
+.ej-color-example {
+    margin: 15px 0;
+    padding: 14px 15px;
+    border: 1px solid #ccebb9;
+    border-radius: 14px;
+    background: #f5fff0;
+    color: #526b49;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+.ej-color-example strong { color: #287c0b; }
+.ej-color-audio-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 12px 14px;
+    border: 1px solid #e1eaf2;
+    border-radius: 13px;
+    background: #fbfdff;
+    color: #617286;
+    font-size: .82rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+.ej-color-quiz-options { grid-template-columns: 1fr; }
+.ej-color-quiz-options .ej-answer-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+.ej-answer-color-dot {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border: 1px solid rgba(36,48,68,.16);
+    border-radius: 50%;
+}
+.ej-color-game-frame {
+    width: 100%;
+    margin: 18px 0 13px;
+    overflow: hidden;
+    border: 3px solid #25364d;
+    border-radius: 17px;
+    background: #101827;
+    box-shadow: 0 8px 22px rgba(36,48,68,.14);
+}
+.ej-color-game-frame iframe {
+    display: block;
+    width: 100%;
+    height: clamp(500px, 72vh, 690px);
+    border: 0;
+    background: #101827;
+}
+.ej-color-game-status {
+    min-height: 26px;
+    margin: 10px 0 0;
+    color: #617286;
+    font-size: .88rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+.ej-color-game-status.is-complete { color: #287c0b; }
+@media (max-width: 850px) {
+    .ej-color-grid { gap: 8px; }
+    .ej-color-swatch { min-height: 76px; }
+}
+@media (max-width: 650px) {
+    .ej-color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ej-color-swatch { min-height: 72px; }
+    .ej-color-card-copy { padding: 9px 6px 10px; }
+    .ej-color-card-copy strong { font-size: .9rem; }
+    .ej-color-card-copy span { font-size: .72rem; }
+    .ej-color-game-frame iframe { height: 570px; }
+}
+    </style>
+</head>
+<body>
+    <div id="mission-app"></div>
+    <script type="module">
+import {
+    getCachedMissionSession,
+    loginMissionUser,
+    loadMissionSettings,
+    recordMissionResult
+} from "./components/config.js";
+import {
+    mountMissionLayout,
+    setMissionUser,
+    setMissionReward,
+    setMissionProgress,
+    setArtie,
+    setMissionContent,
+    showMissionDialog
+} from "./components/layout.js";
+import { playGoogleTTS } from "./components/tts.js";
+import { playAnswerSound } from "./components/feedback.js";
+
+const MISSION_NAME = "Colors";
+const MISSION_NUMBER = "06";
+const TOTAL_QUESTIONS = 9;
+const DEFAULT_REQUIRED_SCORE = 80;
+
+const lessons = [
+    {
+        title: "Primary colors",
+        portuguese: "Cores primárias",
+        kicker: "LESSON 1 • PRIMARY COLORS",
+        intro: "As cores primárias são a base para criar outras cores. No modelo tradicional de tintas e pigmentos, usamos três cores primárias.",
+        rule: "No modelo tradicional de pintura, as cores primárias são <strong>red</strong> (vermelho), <strong>yellow</strong> (amarelo) e <strong>blue</strong> (azul). Elas não são criadas pela mistura de outras cores desse mesmo modelo.",
+        artie: "Vamos começar pelas três cores primárias! Ouça cada palavra em inglês e observe sua cor.",
+        colors: [
+            { name: "Red", translation: "Vermelho", hex: "#e53935" },
+            { name: "Yellow", translation: "Amarelo", hex: "#fbc02d" },
+            { name: "Blue", translation: "Azul", hex: "#1e88e5" }
+        ]
+    },
+    {
+        title: "Secondary colors",
+        portuguese: "Cores secundárias",
+        kicker: "LESSON 2 • SECONDARY COLORS",
+        intro: "As cores secundárias aparecem quando misturamos duas cores primárias. Veja as três misturas mais conhecidas.",
+        rule: "Misturando duas cores primárias em quantidades semelhantes, formamos uma cor secundária: <strong>red + yellow = orange</strong>, <strong>yellow + blue = green</strong> e <strong>blue + red = purple</strong>.",
+        artie: "Agora vamos misturar as cores! Veja como duas cores primárias podem formar uma nova cor.",
+        colors: [
+            { name: "Orange", translation: "Laranja", hex: "#f57c00", mix: ["#e53935", "#fbc02d"], formula: "Red + Yellow" },
+            { name: "Green", translation: "Verde", hex: "#43a047", mix: ["#fbc02d", "#1e88e5"], formula: "Yellow + Blue" },
+            { name: "Purple", translation: "Roxo", hex: "#8e44ad", mix: ["#1e88e5", "#e53935"], formula: "Blue + Red" }
+        ]
+    },
+    {
+        title: "Tertiary colors",
+        portuguese: "Cores terciárias",
+        kicker: "LESSON 3 • TERTIARY COLORS",
+        intro: "As cores terciárias são formadas pela mistura de uma cor primária com uma cor secundária vizinha no círculo cromático.",
+        rule: "Uma cor primária + uma cor secundária próxima = uma cor terciária. Em inglês, os nomes são combinados com hífen, como <strong>red-orange</strong> e <strong>blue-green</strong>.",
+        artie: "Você chegou às cores terciárias! Observe os nomes compostos e ouça cada um deles.",
+        colors: [
+            { name: "Red-orange", translation: "Vermelho-alaranjado", hex: "#f4511e", mix: ["#e53935", "#f57c00"], formula: "Red + Orange" },
+            { name: "Yellow-orange", translation: "Amarelo-alaranjado", hex: "#ffb300", mix: ["#fbc02d", "#f57c00"], formula: "Yellow + Orange" },
+            { name: "Yellow-green", translation: "Amarelo-esverdeado", hex: "#9ccc65", mix: ["#fbc02d", "#43a047"], formula: "Yellow + Green" },
+            { name: "Blue-green", translation: "Azul-esverdeado", hex: "#26a69a", mix: ["#1e88e5", "#43a047"], formula: "Blue + Green" },
+            { name: "Blue-violet", translation: "Azul-arroxeado", hex: "#5c6bc0", mix: ["#1e88e5", "#8e44ad"], formula: "Blue + Purple" },
+            { name: "Red-violet", translation: "Vermelho-arroxeado", hex: "#ab47bc", mix: ["#e53935", "#8e44ad"], formula: "Red + Purple" }
+        ]
+    }
+];
+
+const questions = [
+    {
+        lessonIndex: 0,
+        category: "PRIMARY COLORS",
+        prompt: "Which three colors are primary colors?",
+        options: ["Red, yellow and blue", "Green, orange and purple", "Pink, gray and brown"],
+        answer: "Red, yellow and blue",
+        explanation: "No modelo tradicional de tintas, red, yellow e blue são as três cores primárias."
+    },
+    {
+        lessonIndex: 0,
+        category: "PRIMARY COLORS",
+        prompt: "What is the English word for amarelo?",
+        options: ["Yellow", "Blue", "Red"],
+        answer: "Yellow",
+        explanation: "Yellow significa amarelo."
+    },
+    {
+        lessonIndex: 0,
+        category: "PRIMARY COLORS",
+        prompt: "Which color is NOT a primary color?",
+        options: ["Red", "Blue", "Green"],
+        answer: "Green",
+        explanation: "Green é uma cor secundária, formada pela mistura de yellow e blue."
+    },
+    {
+        lessonIndex: 1,
+        category: "SECONDARY COLORS",
+        prompt: "Red + yellow = ?",
+        options: ["Orange", "Green", "Purple"],
+        answer: "Orange",
+        explanation: "A mistura de red (vermelho) com yellow (amarelo) forma orange (laranja)."
+    },
+    {
+        lessonIndex: 1,
+        category: "SECONDARY COLORS",
+        prompt: "Yellow + blue = ?",
+        options: ["Purple", "Green", "Orange"],
+        answer: "Green",
+        explanation: "A mistura de yellow (amarelo) com blue (azul) forma green (verde)."
+    },
+    {
+        lessonIndex: 1,
+        category: "SECONDARY COLORS",
+        prompt: "Blue + red = ?",
+        options: ["Orange", "Green", "Purple"],
+        answer: "Purple",
+        explanation: "A mistura de blue (azul) com red (vermelho) forma purple (roxo)."
+    },
+    {
+        lessonIndex: 2,
+        category: "TERTIARY COLORS",
+        prompt: "Red + orange = ?",
+        options: ["Red-orange", "Yellow-green", "Blue-violet"],
+        answer: "Red-orange",
+        explanation: "Red-orange é uma cor terciária formada por red e orange."
+    },
+    {
+        lessonIndex: 2,
+        category: "TERTIARY COLORS",
+        prompt: "Blue + green = ?",
+        options: ["Yellow-orange", "Blue-green", "Red-violet"],
+        answer: "Blue-green",
+        explanation: "Blue-green combina uma cor primária (blue) com uma secundária vizinha (green)."
+    },
+    {
+        lessonIndex: 2,
+        category: "TERTIARY COLORS",
+        prompt: "Yellow + green = ?",
+        options: ["Yellow-green", "Red-orange", "Blue-violet"],
+        answer: "Yellow-green",
+        explanation: "Yellow-green é formada pela mistura de yellow e green."
+    }
+];
+
+let studentSession = null;
+let missionSettings = {
+    registered: false,
+    missionScore: null,
+    alreadyAttempted: false,
+    completed: false,
+    failed: false
+};
+let questionIndex = 0;
+let correctAnswers = 0;
+let answeredQuestions = 0;
+let audioBusy = false;
+
+function shuffleArray(items) {
+    const shuffled = items.slice();
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        const temporary = shuffled[index];
+        shuffled[index] = shuffled[randomIndex];
+        shuffled[randomIndex] = temporary;
+    }
+    return shuffled;
+}
+
+function updateProgress(label) {
+    const percent = Math.round((answeredQuestions / TOTAL_QUESTIONS) * 100);
+    setMissionProgress(label, answeredQuestions, TOTAL_QUESTIONS, percent);
+}
+
+function getRequiredScore() {
+    const configured = Number(missionSettings.missionScore);
+    return missionSettings.registered && Number.isFinite(configured) && configured > 0
+        ? configured
+        : DEFAULT_REQUIRED_SCORE;
+}
+
+function getMissionNotice() {
+    if (!missionSettings.registered) {
+        return '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">ℹ️</span><span>Esta missão ainda não foi cadastrada na tabela <strong>missions</strong>. Você pode estudar e praticar, mas a conclusão só será registrada depois que “Colors” for adicionada ao banco de dados.</span></div>';
+    }
+    if (missionSettings.alreadyAttempted) {
+        return '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">🔁</span><span>Você já tentou ou concluiu esta missão. Pode revisar e praticar novamente, mas a recompensa de duas estrelas só pode ser recebida uma vez.</span></div>';
+    }
+    return "";
+}
+
+function renderLoginScreen() {
+    setMissionProgress("LOGIN", 0, TOTAL_QUESTIONS, 0);
+    setArtie("Hi! Entre com seu usuário do EnglishJourney. Se você já fez login no site, eu reconhecerei sua sessão automaticamente.", "artie_waving_ClosedEyes_smiling.png");
+
+    setMissionContent(
+        '<span class="ej-kicker">WELCOME TO ENGLISHJOURNEY</span>' +
+        '<h1 class="ej-screen-title">Let’s learn colors!</h1>' +
+        '<p class="ej-screen-copy">Entre com o mesmo usuário e senha que você utiliza no EnglishJourney para começar a missão <strong>Colors</strong>.</p>' +
+        '<form id="mission-login-form" class="ej-login-form">' +
+            '<label>Username<input id="mission-login-username" name="username" type="text" autocomplete="username" required></label>' +
+            '<label>Password<input id="mission-login-password" name="password" type="password" autocomplete="current-password" required></label>' +
+            '<p id="mission-login-feedback" class="ej-login-feedback" role="alert"></p>' +
+            '<button class="ej-primary-button" type="submit">Start mission <span aria-hidden="true">→</span></button>' +
+        '</form>'
+    );
+
+    const form = document.getElementById("mission-login-form");
+    form?.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const feedback = document.getElementById("mission-login-feedback");
+        const username = document.getElementById("mission-login-username")?.value;
+        const password = document.getElementById("mission-login-password")?.value;
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Signing in...";
+        }
+        if (feedback) feedback.textContent = "";
+
+        const result = await loginMissionUser(username, password);
+        if (!result.session) {
+            if (feedback) feedback.textContent = result.error || "Não foi possível entrar.";
+            if (button) {
+                button.disabled = false;
+                button.innerHTML = 'Start mission <span aria-hidden="true">→</span>';
+            }
+            return;
+        }
+        await startMission(result.session);
+    });
+}
+
+async function startMission(session) {
+    studentSession = session;
+    setMissionUser(session);
+    setArtie("Welcome! Vamos aprender os nomes das cores em inglês e descobrir como elas podem ser misturadas.", "artie_smiling_holding_chin.png");
+
+    try {
+        missionSettings = await loadMissionSettings(MISSION_NAME, session.username);
+    } catch (error) {
+        console.error("Não foi possível carregar a configuração da missão:", error);
+        missionSettings = {
+            registered: false,
+            missionScore: null,
+            alreadyAttempted: false,
+            completed: false,
+            failed: false
+        };
+    }
+
+    setMissionReward(
+        missionSettings.completed,
+        missionSettings.failed,
+        missionSettings.registered && Number(missionSettings.missionScore) > 0
+    );
+    renderLesson(0);
+}
+
+function bindAudioButtons() {
+    document.querySelectorAll("#mission-content [data-say]").forEach(function(button) {
+        button.addEventListener("click", async function() {
+            if (audioBusy || button.disabled) return;
+            audioBusy = true;
+            const audioButtons = Array.from(document.querySelectorAll("#mission-content [data-say]"));
+            audioButtons.forEach(function(audioButton) {
+                audioButton.disabled = true;
+                if (audioButton === button) {
+                    audioButton.classList.add("is-loading");
+                    audioButton.setAttribute("aria-busy", "true");
+                    audioButton.innerHTML = '<i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i>';
+                }
+            });
+            try {
+                await playGoogleTTS(button.dataset.say);
+            } catch (error) {
+                console.error("Não foi possível reproduzir o áudio:", error);
+            } finally {
+                audioButtons.forEach(function(audioButton) {
+                    audioButton.disabled = false;
+                    if (audioButton === button) {
+                        audioButton.classList.remove("is-loading");
+                        audioButton.removeAttribute("aria-busy");
+                        audioButton.innerHTML = "🔊";
+                    }
+                });
+                audioBusy = false;
+            }
+        });
+    });
+}
+
+function renderColorCard(color) {
+    const formula = color.mix
+        ? '<div class="ej-color-formula">' +
+            '<span class="ej-color-formula-dot" style="background:' + color.mix[0] + '"></span>' +
+            '<span class="ej-color-formula-plus">+</span>' +
+            '<span class="ej-color-formula-dot" style="background:' + color.mix[1] + '"></span>' +
+            '</div><small>' + color.formula + '</small>'
+        : "";
+
+    return '<article class="ej-color-card">' +
+        '<div class="ej-color-swatch" style="--swatch:' + color.hex + '" aria-hidden="true"></div>' +
+        '<div class="ej-color-card-copy">' +
+            '<strong>' + color.name + '</strong>' +
+            '<span>' + color.translation + '</span>' +
+            formula +
+            '<button class="ej-audio-button" type="button" data-say="' + color.name + '" aria-label="Ouvir ' + color.name + '">🔊</button>' +
+        '</div>' +
+    '</article>';
+}
+
+function renderLesson(lessonIndex) {
+    const lesson = lessons[lessonIndex];
+    const cards = lesson.colors.map(renderColorCard).join("");
+    const isPrimaryLesson = lessonIndex === 0;
+
+    updateProgress("LESSON " + (lessonIndex + 1) + "/3 • " + lesson.portuguese.toUpperCase());
+    setArtie(lesson.artie, "artie_smiling_pointing_right.png");
+
+    setMissionContent(
+        '<span class="ej-kicker">' + lesson.kicker + '</span>' +
+        '<h1 class="ej-screen-title">' + lesson.title + '</h1>' +
+        '<p class="ej-screen-copy">' + lesson.intro + '</p>' +
+        getMissionNotice() +
+        '<p class="ej-section-label">' + lesson.portuguese + '</p>' +
+        '<div class="ej-color-grid">' + cards + '</div>' +
+        '<div class="ej-color-rule"><strong>Remember:</strong> ' + lesson.rule + '</div>' +
+        (isPrimaryLesson
+            ? '<div class="ej-color-example"><strong>Importante:</strong> esta missão usa o modelo tradicional de tintas e pigmentos (red, yellow e blue). A mistura de luz nas telas usa outro modelo: red, green e blue.</div>'
+            : '') +
+        '<div class="ej-color-audio-note"><span aria-hidden="true">🔊</span><span>Toque nos alto-falantes para ouvir os nomes das cores em inglês. Repita cada palavra em voz alta.</span></div>' +
+        '<div class="ej-button-row"><button id="start-color-questions" class="ej-primary-button" type="button">' +
+            (lessonIndex === 0 ? 'Let’s practice!' : 'Practice this lesson!') +
+            ' <span aria-hidden="true">→</span></button></div>'
+    );
+
+    bindAudioButtons();
+    document.getElementById("start-color-questions")?.addEventListener("click", function() {
+        questionIndex = lessonIndex * 3;
+        renderQuestion();
+    });
+}
+
+function renderQuestion() {
+    const question = questions[questionIndex];
+    const options = shuffleArray(question.options).map(function(option) {
+        return '<button class="ej-answer-option" type="button" data-answer="' + option.replace(/"/g, "&quot;") + '">' + option + '</button>';
+    }).join("");
+
+    updateProgress("PRACTICE • LESSON " + (question.lessonIndex + 1) + "/3");
+    setArtie(
+        question.lessonIndex === 0
+            ? "Pense nas três cores que usamos como base no modelo tradicional de pintura."
+            : question.lessonIndex === 1
+                ? "Lembre-se de quais cores primárias foram misturadas para criar cada cor secundária."
+                : "Observe as duas cores da mistura e escolha o nome composto correto.",
+        "artie_standing_smiling.png"
+    );
+
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE • ' + question.category + '</span>' +
+        '<h1 class="ej-screen-title">Test your knowledge!</h1>' +
+        '<p class="ej-screen-copy">Leia a pergunta e escolha uma das três alternativas. A explicação aparecerá depois da resposta.</p>' +
+        '<section class="ej-quiz-card">' +
+            '<p class="ej-question-number">QUESTION ' + String(questionIndex + 1).padStart(2, "0") + ' / ' + TOTAL_QUESTIONS + '</p>' +
+            '<span class="ej-world-category">' + question.category + '</span>' +
+            '<h2 class="ej-question-title">' + question.prompt + '</h2>' +
+            '<div class="ej-answer-list ej-color-quiz-options" id="question-answers">' + options + '</div>' +
+            '<p id="question-feedback" class="ej-answer-feedback" aria-live="polite"></p>' +
+            '<div class="ej-button-row"><button id="question-next" class="ej-primary-button" type="button" hidden disabled>' +
+                (questionIndex === TOTAL_QUESTIONS - 1
+                    ? 'Play the colors game'
+                    : questionIndex % 3 === 2
+                        ? 'Next lesson'
+                        : 'Continue') +
+                ' <span aria-hidden="true">→</span></button></div>' +
+        '</section>'
+    );
+
+    document.querySelectorAll("[data-answer]").forEach(function(button) {
+        button.addEventListener("click", function() {
+            const allOptions = Array.from(document.querySelectorAll("[data-answer]"));
+            if (allOptions.some(function(option) { return option.disabled; })) return;
+
+            const correct = button.dataset.answer === question.answer;
+            allOptions.forEach(function(option) {
+                option.disabled = true;
+                if (option.dataset.answer === question.answer) option.classList.add("is-correct");
+            });
+            if (!correct) button.classList.add("is-wrong");
+
+            playAnswerSound(correct);
+            answeredQuestions += 1;
+            if (correct) {
+                correctAnswers += 1;
+                setArtie("Excellent! Você encontrou a resposta correta.", "artie_smiling_happy_clenched_fists.png");
+            } else {
+                setArtie("Almost! Leia a explicação e observe novamente as misturas de cores.", "artie_smiling_holding_chin.png");
+            }
+
+            const feedback = document.getElementById("question-feedback");
+            if (feedback) feedback.textContent = (correct ? "Correct! " : "Not quite. ") + question.explanation;
+            updateProgress("PRACTICE • " + question.category);
+
+            const next = document.getElementById("question-next");
+            if (next) {
+                next.hidden = false;
+                next.disabled = false;
+            }
+        });
+    });
+
+    document.getElementById("question-next")?.addEventListener("click", function() {
+        if (questionIndex < TOTAL_QUESTIONS - 1) {
+            questionIndex += 1;
+            if (questionIndex % 3 === 0) {
+                renderLesson(questions[questionIndex].lessonIndex);
+            } else {
+                renderQuestion();
+            }
+        } else {
+            renderColorGame();
+        }
+    });
+}
+
+function renderColorGame() {
+    updateProgress("FINAL GAME • COLORS");
+    setArtie("Agora é hora de colocar o vocabulário em prática! Encontre a cor indicada em cada fase do jogo.", "artie_smiling_happy_clenched_fists.png");
+    setMissionContent(
+        '<span class="ej-kicker">FINAL CHALLENGE • COLORS BATTLE ROYALE</span>' +
+        '<h1 class="ej-screen-title">Play the colors game!</h1>' +
+        '<p class="ej-screen-copy">Encontre a bolha com a cor indicada em inglês. Complete os dez níveis para finalizar a missão.</p>' +
+        '<div class="ej-info-strip"><span aria-hidden="true">🎮</span><span>Este jogo é uma atividade recreativa incorporada à missão. Ele não concede pontos extras nem altera seu score da plataforma.</span></div>' +
+        '<div class="ej-color-game-frame"><iframe id="colors-game-frame" src="../otherGames/colors.html?embedded=1" title="Colors Battle Royale — jogo das cores" loading="eager" allowfullscreen></iframe></div>' +
+        '<p id="colors-game-status" class="ej-color-game-status" aria-live="polite">Complete os dez níveis. O botão de conclusão será liberado quando a vitória for confirmada.</p>' +
+        '<div class="ej-button-row">' +
+            '<button id="restart-colors-game" class="ej-secondary-button" type="button">Restart game ↻</button>' +
+            '<button id="finish-colors-game" class="ej-primary-button" type="button" disabled>Finish mission <span aria-hidden="true">→</span></button>' +
+        '</div>'
+    );
+
+    document.getElementById("restart-colors-game")?.addEventListener("click", function() {
+        const frame = document.getElementById("colors-game-frame");
+        const finishButton = document.getElementById("finish-colors-game");
+        const status = document.getElementById("colors-game-status");
+        if (frame) frame.src = frame.src;
+        if (finishButton) finishButton.disabled = true;
+        if (status) {
+            status.classList.remove("is-complete");
+            status.textContent = "Jogo reiniciado. Complete os dez níveis para liberar a conclusão.";
+        }
+    });
+
+    document.getElementById("finish-colors-game")?.addEventListener("click", function() {
+        if (this.disabled) return;
+        finishAssessment();
+    });
+}
+
+window.addEventListener("message", function(event) {
+    if (event.origin !== window.location.origin) return;
+    const frame = document.getElementById("colors-game-frame");
+    if (!frame || event.source !== frame.contentWindow) return;
+    if (event.data?.type !== "ENGLISHJOURNEY_COLORS_GAME_COMPLETED") return;
+
+    const finishButton = document.getElementById("finish-colors-game");
+    const status = document.getElementById("colors-game-status");
+    if (finishButton) finishButton.disabled = false;
+    if (status) {
+        status.classList.add("is-complete");
+        status.textContent = "Great job! Você completou os dez níveis. Agora finalize a missão.";
+    }
+    setArtie("You did it! Você venceu o jogo das cores. Clique em Finish mission para conferir seu resultado.", "artie_smiling_happy_clenched_fists.png");
+});
+
+function resetMission() {
+    questionIndex = 0;
+    correctAnswers = 0;
+    answeredQuestions = 0;
+    renderLesson(0);
+}
+
+function renderRetryScreen(score, target) {
+    updateProgress("REVIEW");
+    setArtie("Você está perto! Revise as três lições sobre cores e tente mais uma vez.", "artie_smiling_holding_chin.png");
+    setMissionContent(
+        '<span class="ej-kicker">KEEP PRACTICING</span>' +
+        '<h1 class="ej-screen-title">Good effort!</h1>' +
+        '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões e alcançou <strong>' + score + '%</strong>. A meta desta missão é <strong>' + target + '%</strong>.</p>' +
+        '<div class="ej-score-summary">' +
+            '<div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div>' +
+            '<div class="ej-summary-item"><strong>' + score + '%</strong><span>Your score</span></div>' +
+            '<div class="ej-summary-item"><strong>' + target + '%</strong><span>Mission goal</span></div>' +
+        '</div>' +
+        '<div class="ej-info-strip"><span aria-hidden="true">💡</span><span>Revise as cores primárias, secundárias e terciárias. Depois, refaça os exercícios e jogue novamente.</span></div>' +
+        '<div class="ej-button-row"><button id="retry-mission" class="ej-primary-button" type="button">Review and try again <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("retry-mission")?.addEventListener("click", resetMission);
+}
+
+async function finishAssessment() {
+    const score = Math.round((correctAnswers / TOTAL_QUESTIONS) * 100);
+    const target = getRequiredScore();
+    updateProgress("COMPLETED");
+
+    if (score < target) {
+        renderRetryScreen(score, target);
+        return;
+    }
+
+    setArtie("You did it! Você concluiu as três lições e venceu o jogo das cores. Vamos conferir o registro da missão.", "artie_smiling_happy_clenched_fists.png");
+
+    if (!missionSettings.registered) {
+        renderUnregisteredResult(score);
+        return;
+    }
+    if (missionSettings.alreadyAttempted) {
+        renderAlreadyAttemptedResult(score);
+        return;
+    }
+
+    let result = null;
+    let error = null;
+    try {
+        result = await recordMissionResult(MISSION_NAME, studentSession.username, "done");
+    } catch (caughtError) {
+        error = caughtError;
+        console.error("Erro ao registrar a conclusão da missão:", caughtError);
+    }
+
+    if (result && result.recorded) {
+        missionSettings.alreadyAttempted = true;
+        missionSettings.completed = true;
+        missionSettings.failed = false;
+        setMissionReward(true, false);
+        setMissionContent(
+            '<span class="ej-kicker">MISSION COMPLETED</span>' +
+            '<h1 class="ej-screen-title">Congratulations! 🎉</h1>' +
+            '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões, alcançou <strong>' + score + '%</strong>, venceu o jogo e recebeu <strong>+2 estrelas</strong> na sua conta!</p>' +
+            '<div class="ej-score-summary"><div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div><div class="ej-summary-item"><strong>' + score + '%</strong><span>Final score</span></div><div class="ej-summary-item"><strong>+2 ⭐</strong><span>Reward</span></div></div>'
+        );
+        window.setTimeout(function() {
+            window.parent.postMessage({
+                type: "ENGLISHJOURNEY_MISSION_COMPLETED",
+                missionName: MISSION_NAME
+            }, window.location.origin);
+        }, 1600);
+        return;
+    }
+
+    let message = "Não foi possível registrar a conclusão. Tente novamente.";
+    if (error) {
+        message = error.message || message;
+    } else if (result && result.reason === "already-attempted") {
+        message = "Você já tentou ou concluiu esta missão. A recompensa de duas estrelas só pode ser recebida uma vez.";
+    } else if (result && result.reason === "user-ambiguous") {
+        message = "Encontramos mais de um cadastro com este usuário. Peça ao professor para corrigir o cadastro.";
+    } else if (result && result.reason === "mission-not-registered") {
+        message = "Esta missão ainda não foi cadastrada na tabela missions.";
+    } else if (result && result.recorded === false) {
+        message = "Não foi possível registrar a conclusão (" + (result.reason || "erro desconhecido") + ").";
+    }
+
+    showMissionDialog({
+        title: "Almost there!",
+        message: message + " Seu resultado foi " + score + "%. Você pode revisar a lição e tentar novamente.",
+        buttonText: "Review",
+        tone: "warning",
+        onAction: resetMission
+    });
+}
+
+function renderUnregisteredResult(score) {
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE COMPLETED</span>' +
+        '<h1 class="ej-screen-title">Well done! ⭐</h1>' +
+        '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões e alcançou <strong>' + score + '%</strong>. O conteúdo foi concluído, mas esta missão ainda não está cadastrada no banco de dados; por isso, as estrelas não puderam ser registradas.</p>' +
+        '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">ℹ️</span><span>Quando “Colors” for adicionada à tabela missions, a conclusão poderá ser registrada normalmente.</span></div>' +
+        '<div class="ej-button-row"><button id="review-unregistered" class="ej-primary-button" type="button">Review lessons <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("review-unregistered")?.addEventListener("click", resetMission);
+}
+
+function renderAlreadyAttemptedResult(score) {
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE COMPLETED</span>' +
+        '<h1 class="ej-screen-title">Great review! 🎉</h1>' +
+        '<p class="ej-screen-copy">Você alcançou ' + score + '% e revisou o conteúdo. A missão já foi tentada ou concluída anteriormente, então esta repetição não gera novas estrelas.</p>' +
+        '<div class="ej-score-summary"><div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div><div class="ej-summary-item"><strong>' + score + '%</strong><span>Review score</span></div></div>' +
+        '<div class="ej-button-row"><button id="review-completed" class="ej-primary-button" type="button">Review lessons <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("review-completed")?.addEventListener("click", resetMission);
+}
+
+mountMissionLayout({ missionNumber: MISSION_NUMBER });
+
+const cachedSession = getCachedMissionSession();
+if (cachedSession) {
+    startMission(cachedSession);
+} else {
+    renderLoginScreen();
+}
+    </script>
+</body>
+</html>
