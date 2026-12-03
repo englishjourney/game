@@ -15,15 +15,16 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 | 05 | Countries and Nationalities — continentes, países e gentílicos em inglês | Reconhecer continentes, associar países às nacionalidades e usar *from* para indicar origem |
 | 06 | Colors — cores primárias, secundárias e terciárias | Reconhecer nomes de cores em inglês e compreender misturas no modelo tradicional de tintas |
 | 07 | Possessives — posse, proprietários, objetos e relações | Possessive 's, possessive adjectives e possessive pronouns |
-| 08 | Places in town — lugares da cidade e serviços | There is / there are e preposições de lugar |
-| 09 | Food & meals — alimentos, bebidas e refeições | Countable / uncountable nouns, some / any |
-| 10 | People & descriptions — personalidade, aparência e características | Adjectives, equatives e comparatives |
-| 11 | Abilities & technology — habilidades, dispositivos e ações digitais | Can / can't e perguntas sobre habilidades |
-| 12 | Home & actions — cômodos, móveis e tarefas domésticas | Present continuous e contraste com simple present |
-| 13 | Travel & directions — transporte, lugares e deslocamento | Imperatives, prepositions of movement e instruções |
-| 14 | Past experiences — eventos, atividades e experiências | Simple past: verbos regulares e marcadores de tempo |
-| 15 | Stories & memories — acontecimentos, sentimentos e narrativa | Simple past: verbos irregulares, negativas e perguntas |
-| 16 | Media, opinions & plans — mídia, opiniões e planos | Future with *going to*, *should* e conectores de opinião |
+| 08 | Body Parts — partes do corpo, cabeça, rosto, tronco, mãos, pernas e pés | Vocabulário do corpo, singular e plural irregular (foot/feet, tooth/teeth) |
+| 09 | Places in town — lugares da cidade e serviços | There is / there are e preposições de lugar |
+| 10 | Food & meals — alimentos, bebidas e refeições | Countable / uncountable nouns, some / any |
+| 11 | People & descriptions — personalidade, aparência e características | Adjectives, equatives e comparatives |
+| 12 | Abilities & technology — habilidades, dispositivos e ações digitais | Can / can't e perguntas sobre habilidades |
+| 13 | Home & actions — cômodos, móveis e tarefas domésticas | Present continuous e contraste com simple present |
+| 14 | Travel & directions — transporte, lugares e deslocamento | Imperatives, prepositions of movement e instruções |
+| 15 | Past experiences — eventos, atividades e experiências | Simple past: verbos regulares e marcadores de tempo |
+| 16 | Stories & memories — acontecimentos, sentimentos e narrativa | Simple past: verbos irregulares, negativas e perguntas |
+| 17 | Media, opinions & plans — mídia, opiniões e planos | Future with *going to*, *should* e conectores de opinião |
 
 ## Regras de progresso e recompensa
 
@@ -84,9 +85,18 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 - Prática: nove questões de múltipla escolha, três para cada lição, com explicação após cada resposta e efeitos sonoros de acerto/erro.
 - A avaliação usa a meta de 80% cadastrada em `mission_score`; a conclusão aprovada concede duas estrelas uma única vez por aluno.
 
+## Missão 08 — Body Parts
+
+- Lição 1: cabeça e rosto — head, hair, forehead, eye, ear, nose, mouth, tongue, chin, tooth e teeth.
+- Lição 2: tronco e mãos — shoulders, chest, belly, bottom, hand, fingers e fingernails.
+- Lição 3: pernas e pés — thigh, knees, foot e feet. Inclui o contraste entre os plurais irregulares foot → feet e tooth → teeth.
+- Prática: nove questões de múltipla escolha, três por lição, com figuras, explicações em português e efeitos sonoros de resposta.
+- Desafio final: jogo da memória com 44 cartas e 22 pares. Uma carta de cada par mostra uma ilustração da parte do corpo e a outra apresenta o nome em inglês. Todos os pares devem ser encontrados para concluir a missão.
+- A meta de aprovação é 80% no quiz; o jogo da memória não adiciona pontos extras. A primeira conclusão válida concede duas estrelas uma única vez por aluno.
+
 ## Organização dos documentos
 
-- Um documento por missão, com numeração no início do nome: `01-days-of-a-week`, `02-months-of-the-year`, `03-alphabet-and-numbers`, `04-prices`, `05-countries-and-nationalities`, `06-colors`, `07-possessives` e assim por diante.
+- Um documento por missão, com numeração no início do nome: `01-days-of-a-week`, `02-months-of-the-year`, `03-alphabet-and-numbers`, `04-prices`, `05-countries-and-nationalities`, `06-colors`, `07-possessives`, `08-body-parts` e assim por diante.
 - Cada documento deve informar objetivo, vocabulário-alvo, explicação gramatical curta, exemplos contextualizados e atividade de aplicação.
 - A dificuldade deve crescer de forma gradual: reconhecer e compreender, praticar com apoio e, por fim, aplicar em contexto.
 - Os jogos de \`otherGames/\` ficam separados da trilha curricular e servem como atividades de diversão.
