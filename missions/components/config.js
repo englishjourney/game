@@ -5,7 +5,7 @@ import { getSession, saveSession, clearSession } from "../../auth.js";
 export function getCachedMissionSession() {
     try {
         const session = getSession();
-        return session && session.username ? session : null;
+        return session && session.username && session.tcsSessionToken ? session : null;
     } catch (error) {
         console.warn("Sessão local inválida. Será necessário entrar novamente.", error);
         clearSession();
@@ -37,12 +37,38 @@ export async function loginMissionUser(username, password) {
         return { session: null, error: "Usuário ou senha incorretos." };
     }
 
+    // Cria uma sessão de servidor vinculada à conta. O token é validado
+    // pela Edge Function antes de qualquer recompensa ser registrada.
+    let gameSession = null;
+    try {
+        const { data: sessionData, error: sessionError } = await supabase.functions.invoke("the-city-sleeps", {
+            body: {
+                action: "create_session",
+                username: data.username,
+                password
+            }
+        });
+
+        if (sessionError) {
+            console.error("Não foi possível criar a sessão segura da missão:", sessionError);
+            return { session: null, error: "Não foi possível iniciar uma sessão segura. Verifique sua conexão e tente novamente." };
+        }
+        gameSession = sessionData?.data || null;
+    } catch (sessionError) {
+        console.error("Falha ao criar a sessão segura da missão:", sessionError);
+        return { session: null, error: "Não foi possível iniciar uma sessão segura. Tente novamente." };
+    }
+
+    if (!gameSession?.sessionToken) {
+        return { session: null, error: "Não foi possível iniciar uma sessão segura. Tente novamente." };
+    }
+
     const session = {
         username: data.username,
         grade: data.grade,
         name: data.name,
         avatar_url: data.avatar_url,
-        tcsSessionToken: null
+        tcsSessionToken: gameSession.sessionToken
     };
 
     saveSession(session);
@@ -107,16 +133,34 @@ export async function recordMissionResult(missionName, username, result) {
         throw new Error("Resultado de missão inválido.");
     }
 
-    const { data, error } = await supabase.rpc("record_mission_result", {
-        p_mission_name: String(missionName || "").trim(),
-        p_username: String(username || "").trim(),
-        p_result: result
+    const normalizedUsername = String(username || "").trim().toLowerCase();
+    const session = getSession();
+    if (
+        !session?.username ||
+        String(session.username).trim().toLowerCase() !== normalizedUsername ||
+        !session.tcsSessionToken
+    ) {
+        throw new Error("Sua sessão segura não está disponível. Atualize a página e entre novamente para registrar a missão.");
+    }
+
+    const { data, error } = await supabase.functions.invoke("the-city-sleeps", {
+        body: {
+            action: "record_mission_result",
+            sessionToken: session.tcsSessionToken,
+            missionName: String(missionName || "").trim(),
+            result
+        }
     });
 
     if (error) {
         console.error("Erro ao registrar o resultado da missão:", error);
+        const status = error?.context?.status || error?.status || 0;
+        if (status === 401 || status === 403) {
+            clearSession();
+            throw new Error("Sua sessão expirou. Atualize a página e entre novamente para registrar a missão.");
+        }
         throw new Error("Não foi possível registrar o resultado da missão. Tente novamente.");
     }
 
-    return data || { recorded: false, reason: "empty-response", earnedStars: 0 };
+    return data?.data || { recorded: false, reason: "empty-response", earnedStars: 0 };
 }
