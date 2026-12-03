@@ -15,15 +15,15 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 | 05 | Countries and Nationalities — continentes, países e gentílicos em inglês | Reconhecer continentes, associar países às nacionalidades e usar *from* para indicar origem |
 | 06 | Colors — cores primárias, secundárias e terciárias | Reconhecer nomes de cores em inglês e compreender misturas no modelo tradicional de tintas |
 | 07 | Possessives — posse, proprietários, objetos e relações | Possessive 's, possessive adjectives e possessive pronouns |
-| 07 | Places in town — lugares da cidade e serviços | There is / there are e preposições de lugar |
-| 08 | Food & meals — alimentos, bebidas e refeições | Countable / uncountable nouns, some / any |
-| 09 | People & descriptions — personalidade, aparência e características | Adjectives, equatives e comparatives |
-| 10 | Abilities & technology — habilidades, dispositivos e ações digitais | Can / can't e perguntas sobre habilidades |
-| 11 | Home & actions — cômodos, móveis e tarefas domésticas | Present continuous e contraste com simple present |
-| 12 | Travel & directions — transporte, lugares e deslocamento | Imperatives, prepositions of movement e instruções |
-| 13 | Past experiences — eventos, atividades e experiências | Simple past: verbos regulares e marcadores de tempo |
-| 14 | Stories & memories — acontecimentos, sentimentos e narrativa | Simple past: verbos irregulares, negativas e perguntas |
-| 15 | Media, opinions & plans — mídia, opiniões e planos | Future with *going to*, *should* e conectores de opinião |
+| 08 | Places in town — lugares da cidade e serviços | There is / there are e preposições de lugar |
+| 09 | Food & meals — alimentos, bebidas e refeições | Countable / uncountable nouns, some / any |
+| 10 | People & descriptions — personalidade, aparência e características | Adjectives, equatives e comparatives |
+| 11 | Abilities & technology — habilidades, dispositivos e ações digitais | Can / can't e perguntas sobre habilidades |
+| 12 | Home & actions — cômodos, móveis e tarefas domésticas | Present continuous e contraste com simple present |
+| 13 | Travel & directions — transporte, lugares e deslocamento | Imperatives, prepositions of movement e instruções |
+| 14 | Past experiences — eventos, atividades e experiências | Simple past: verbos regulares e marcadores de tempo |
+| 15 | Stories & memories — acontecimentos, sentimentos e narrativa | Simple past: verbos irregulares, negativas e perguntas |
+| 16 | Media, opinions & plans — mídia, opiniões e planos | Future with *going to*, *should* e conectores de opinião |
 
 ## Regras de progresso e recompensa
 
