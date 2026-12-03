@@ -689,20 +689,20 @@ function renderLesson(lessonIndex) {
         '<div class="ej-body-tip"><strong>Tip:</strong> ' + lesson.tip + '</div>' +
         '<div class="ej-body-audio-note"><span aria-hidden="true">🔊</span><span>Toque nos alto-falantes para ouvir cada parte do corpo. Repita os nomes em inglês.</span></div>' +
         '<div class="ej-button-row"><button id="next-body-lesson" class="ej-primary-button" type="button">' +
-            (lessonIndex === 2 ? 'Go to the exercises' : 'Next lesson') +
+            (lessonIndex === 2 ? 'Go to the final exercises' : 'Practice this lesson') +
             ' <span aria-hidden="true">→</span></button></div>'
     );
 
     bindAudioButtons();
     document.getElementById("next-body-lesson")?.addEventListener("click", function() {
-        if (lessonIndex < lessonDefinitions.length - 1) {
-            renderLesson(lessonIndex + 1);
-        } else {
-            questionIndex = 0;
+        // Cada lição é seguida pelo seu próprio bloco de três questões.
+        // Ao voltar da avaliação, retome o índice correspondente em vez de reiniciar o quiz.
+        questionIndex = lessonIndex * 3;
+        if (lessonIndex === 0) {
             correctAnswers = 0;
             answeredQuestions = 0;
-            renderQuestion();
         }
+        renderQuestion();
     });
 }
 
