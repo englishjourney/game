@@ -236,13 +236,24 @@
     text-align: center;
 }
 .ej-body-memory-picture {
-    position: relative;
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    line-height: 1.1;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 63px;
 }
-.ej-body-memory-picture .ej-body-art-emoji { position: relative; z-index: 1; }
-.ej-body-memory-picture .ej-body-highlight { width: 10px; height: 10px; }
+.ej-body-memory-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 61px;
+    flex: 0 0 auto;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-size: 2.25rem;
+    line-height: 1;
+}
+.ej-body-memory-art .ej-body-art-emoji { position: relative; z-index: 1; }
+.ej-body-memory-art .ej-body-highlight { width: 11px; height: 11px; }
 .ej-body-memory-word {
     color: #1689c6;
     font-size: clamp(.65rem, 1.05vw, .88rem);
@@ -291,6 +302,45 @@
     text-align: center;
 }
 .ej-body-memory-finished[hidden] { display: none; }
+.ej-body-loading-overlay {
+    position: fixed;
+    z-index: 20000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(14, 25, 40, .52);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+.ej-body-loading-card {
+    display: flex;
+    width: min(330px, 100%);
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 22px;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgba(0,0,0,.2);
+    text-align: center;
+}
+.ej-body-loading-spinner {
+    width: 39px;
+    height: 39px;
+    border: 4px solid #e5f1df;
+    border-top-color: #58cc02;
+    border-right-color: #1cb0f6;
+    border-radius: 50%;
+    animation: ej-body-spin .8s linear infinite;
+}
+.ej-body-loading-card strong { color: #243044; font-size: 1rem; font-weight: 900; }
+.ej-body-loading-card span:last-child { color: #718096; font-size: .82rem; font-weight: 700; }
+@keyframes ej-body-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .ej-body-loading-spinner { animation-duration: 1.8s; }
+}
 @media (max-width: 850px) {
     .ej-body-vocab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ej-body-memory-board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -503,6 +553,31 @@ let memoryMoves = 0;
 let memoryLocked = false;
 let memoryFinished = false;
 let mismatchTimer = null;
+let savingMission = false;
+
+function showMissionLoader(message) {
+    let overlay = document.getElementById("ej-body-loading-overlay");
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "ej-body-loading-overlay";
+        overlay.className = "ej-body-loading-overlay";
+        overlay.setAttribute("role", "status");
+        overlay.setAttribute("aria-live", "assertive");
+        overlay.innerHTML =
+            '<div class="ej-body-loading-card">' +
+                '<span class="ej-body-loading-spinner" aria-hidden="true"></span>' +
+                '<strong>EnglishJourney</strong>' +
+                '<span id="ej-body-loading-message"></span>' +
+            '</div>';
+        document.body.appendChild(overlay);
+    }
+    const label = document.getElementById("ej-body-loading-message");
+    if (label) label.textContent = message || "Carregando...";
+}
+
+function hideMissionLoader() {
+    document.getElementById("ej-body-loading-overlay")?.remove();
+}
 
 function shuffleArray(items) {
     const shuffled = items.slice();
@@ -579,7 +654,16 @@ function renderLoginScreen() {
         }
         if (feedback) feedback.textContent = "";
 
-        const result = await loginMissionUser(username, password);
+        let result;
+        showMissionLoader("Validando seu acesso...");
+        try {
+            result = await loginMissionUser(username, password);
+        } catch (error) {
+            console.error("Erro inesperado ao entrar na missão:", error);
+            result = { session: null, error: "Não foi possível validar seu acesso. Tente novamente." };
+        } finally {
+            hideMissionLoader();
+        }
         if (!result.session) {
             if (feedback) feedback.textContent = result.error || "Não foi possível entrar.";
             if (button) {
@@ -597,6 +681,7 @@ async function startMission(session) {
     setMissionUser(session);
     setArtie("Welcome! Vamos aprender 22 partes do corpo em inglês e, no final, testar a memória com um jogo de combinações.", "artie_smiling_holding_chin.png");
 
+    showMissionLoader("Carregando suas informações...");
     try {
         missionSettings = await loadMissionSettings(MISSION_NAME, session.username);
     } catch (error) {
@@ -608,6 +693,8 @@ async function startMission(session) {
             completed: false,
             failed: false
         };
+    } finally {
+        hideMissionLoader();
     }
 
     setMissionReward(
@@ -906,6 +993,7 @@ function renderMemoryGame() {
             onMemoryCardClick(button);
         });
     });
+    document.getElementById("finish-body-mission")?.addEventListener("click", finishMemoryGame);
     updateMemoryHud();
 }
 
@@ -920,7 +1008,7 @@ function revealMemoryCard(button, card) {
         ? '<i class="ej-body-highlight ej-body-highlight-' + escapeHtml(card.marker) + '" aria-hidden="true"></i>'
         : "";
     const front = card.kind === "picture"
-        ? '<span class="ej-body-memory-front ej-body-memory-picture" role="img" aria-label="' + escapeHtml(card.translation) + '"><span class="ej-body-art-emoji">' + card.art + '</span>' + marker + '</span>'
+        ? '<span class="ej-body-memory-front ej-body-memory-picture" role="img" aria-label="' + escapeHtml(card.translation) + '"><span class="ej-body-memory-art"><span class="ej-body-art-emoji">' + card.art + '</span>' + marker + '</span></span>'
         : '<span class="ej-body-memory-front ej-body-memory-word">' + escapeHtml(card.value) + '</span>';
     button.innerHTML = front;
 }
@@ -1008,88 +1096,101 @@ function updateMemoryHud() {
 }
 
 async function finishMemoryGame() {
-    if (!memoryFinished || matchedPairs !== TOTAL_PAIRS) return;
+    if (savingMission || !memoryFinished || matchedPairs !== TOTAL_PAIRS) return;
+
+    savingMission = true;
     const button = document.getElementById("finish-body-mission");
     if (button) {
         button.disabled = true;
         button.textContent = "Saving mission...";
     }
+    showMissionLoader("Salvando sua conclusão e atualizando suas estrelas...");
 
-    const score = Math.round((correctAnswers / TOTAL_QUESTIONS) * 100);
-    if (score < getRequiredScore()) {
-        renderRetryScreen(score, getRequiredScore());
-        return;
-    }
-
-    setMissionProgress("COMPLETED", TOTAL_QUESTIONS, TOTAL_QUESTIONS, 100);
-    setArtie("You did it! Você encontrou os 22 pares e concluiu a missão. Parabéns!", "artie_smiling_happy_clenched_fists.png");
-
-    if (!missionSettings.registered) {
-        renderUnregisteredResult(score);
-        return;
-    }
-    if (missionSettings.alreadyAttempted) {
-        renderAlreadyAttemptedResult(score);
-        return;
-    }
-
-    let result = null;
-    let error = null;
     try {
-        result = await recordMissionResult(MISSION_NAME, studentSession.username, "done");
-    } catch (caughtError) {
-        error = caughtError;
-        console.error("Erro ao registrar a conclusão da missão:", caughtError);
-    }
+        const score = Math.round((correctAnswers / TOTAL_QUESTIONS) * 100);
+        if (score < getRequiredScore()) {
+            renderRetryScreen(score, getRequiredScore());
+            return;
+        }
 
-    if (result && result.recorded) {
-        missionSettings.alreadyAttempted = true;
-        missionSettings.completed = true;
-        missionSettings.failed = false;
-        setMissionReward(true, false);
-        setMissionContent(
-            '<span class="ej-kicker">MISSION COMPLETED</span>' +
-            '<h1 class="ej-screen-title">Congratulations! 🎉</h1>' +
-            '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões, alcançou <strong>' + score + '%</strong>, encontrou todos os <strong>22 pares</strong> e recebeu <strong>+2 estrelas</strong> na sua conta!</p>' +
-            '<div class="ej-score-summary">' +
-                '<div class="ej-summary-item"><strong>' + score + '%</strong><span>Quiz score</span></div>' +
-                '<div class="ej-summary-item"><strong>22 / 22</strong><span>Matching pairs</span></div>' +
-                '<div class="ej-summary-item"><strong>+2 ⭐</strong><span>Reward</span></div>' +
-            '</div>'
-        );
-        window.setTimeout(function() {
-            window.parent.postMessage({
-                type: "ENGLISHJOURNEY_MISSION_COMPLETED",
-                missionName: MISSION_NAME
-            }, window.location.origin);
-        }, 1600);
-        return;
-    }
+        setMissionProgress("COMPLETED", TOTAL_QUESTIONS, TOTAL_QUESTIONS, 100);
+        setArtie("You did it! Você encontrou os 22 pares e concluiu a missão. Parabéns!", "artie_smiling_happy_clenched_fists.png");
 
-    let message = "Não foi possível registrar o resultado. Tente novamente.";
-    if (error) {
-        message = error.message || message;
-    } else if (result && result.reason === "already-attempted") {
-        message = "Você já tentou ou concluiu esta missão. A recompensa de duas estrelas só pode ser recebida uma vez.";
-    } else if (result && result.reason === "user-ambiguous") {
-        message = "Encontramos mais de um cadastro com este usuário. Peça ao professor para corrigir o cadastro.";
-    } else if (result && result.reason === "mission-not-registered") {
-        message = "Esta missão ainda não foi cadastrada no banco de dados. A conclusão não foi registrada.";
-    } else if (result && result.reason === "score-not-configured") {
-        message = "A meta de pontuação da missão não está configurada corretamente.";
-    } else if (result && result.recorded === false) {
-        message = "Não foi possível registrar a conclusão (" + (result.reason || "erro desconhecido") + ").";
-    }
+        if (!missionSettings.registered) {
+            renderUnregisteredResult(score);
+            return;
+        }
+        if (missionSettings.alreadyAttempted) {
+            renderAlreadyAttemptedResult(score);
+            return;
+        }
 
-    showMissionDialog({
-        title: "You found all pairs!",
-        message: message + " Você pode revisar o conteúdo.",
-        buttonText: "Review",
-        tone: "warning",
-        onAction: resetAssessment
-    });
+        const result = await recordMissionResult(MISSION_NAME, studentSession.username, "done");
+
+        if (result && result.recorded) {
+            missionSettings.alreadyAttempted = true;
+            missionSettings.completed = true;
+            missionSettings.failed = false;
+            setMissionReward(true, false);
+            setMissionContent(
+                '<span class="ej-kicker">MISSION COMPLETED</span>' +
+                '<h1 class="ej-screen-title">Congratulations! 🎉</h1>' +
+                '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões, alcançou <strong>' + score + '%</strong>, encontrou todos os <strong>22 pares</strong> e recebeu <strong>+2 estrelas</strong> na sua conta!</p>' +
+                '<div class="ej-score-summary">' +
+                    '<div class="ej-summary-item"><strong>' + score + '%</strong><span>Quiz score</span></div>' +
+                    '<div class="ej-summary-item"><strong>22 / 22</strong><span>Matching pairs</span></div>' +
+                    '<div class="ej-summary-item"><strong>+2 ⭐</strong><span>Reward</span></div>' +
+                '</div>'
+            );
+            window.setTimeout(function() {
+                window.parent.postMessage({
+                    type: "ENGLISHJOURNEY_MISSION_COMPLETED",
+                    missionName: MISSION_NAME
+                }, window.location.origin);
+            }, 1600);
+            return;
+        }
+
+        if (result && result.reason === "already-attempted") {
+            missionSettings.alreadyAttempted = true;
+            renderAlreadyAttemptedResult(score);
+            return;
+        }
+
+        let message = "Não foi possível registrar o resultado. Tente novamente.";
+        if (result && result.reason === "user-ambiguous") {
+            message = "Encontramos mais de um cadastro com este usuário. Peça ao professor para corrigir o cadastro.";
+        } else if (result && result.reason === "mission-not-registered") {
+            message = "Esta missão ainda não foi cadastrada no banco de dados. A conclusão não foi registrada.";
+        } else if (result && result.reason === "score-not-configured") {
+            message = "A meta de pontuação da missão não está configurada corretamente.";
+        } else if (result && result.recorded === false) {
+            message = "Não foi possível registrar a conclusão (" + (result.reason || "erro desconhecido") + ").";
+        }
+
+        showMissionDialog({
+            title: "You found all pairs!",
+            message: message + " Seu tabuleiro foi preservado. Tente salvar novamente.",
+            buttonText: "Tentar novamente",
+            tone: "warning",
+            onAction: finishMemoryGame
+        });
+    } catch (error) {
+        console.error("Erro ao registrar a conclusão da missão:", error);
+        const message = error?.message || "Não foi possível registrar o resultado. Tente novamente.";
+        const sessionExpired = /sessão expirou|sessão segura não está disponível|entre novamente/i.test(message);
+        showMissionDialog({
+            title: "A conclusão ainda não foi salva",
+            message: message + " Seu progresso no jogo da memória foi preservado.",
+            buttonText: sessionExpired ? "Entrar novamente" : "Tentar novamente",
+            tone: "warning",
+            onAction: sessionExpired ? function() { window.location.reload(); } : finishMemoryGame
+        });
+    } finally {
+        hideMissionLoader();
+        savingMission = false;
+    }
 }
-
 function renderUnregisteredResult(score) {
     setMissionContent(
         '<span class="ej-kicker">PRACTICE COMPLETED</span>' +
