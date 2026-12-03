@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#58cc02">
+    <meta name="description" content="Learn possessive 's, possessive adjectives and possessive pronouns in English with Artie.">
+    <title>Possessives | EnglishJourney</title>
+    <link rel="stylesheet" href="./components/mission.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+.ej-pos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0 22px;
+}
+.ej-pos-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 15px 11px 13px;
+    border: 1px solid #e1eaf2;
+    border-bottom: 4px solid #d4e1eb;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+.ej-pos-owner {
+    color: #8090a3;
+    font-size: .69rem;
+    font-weight: 1000;
+    letter-spacing: .07em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.ej-pos-form {
+    color: #25364d;
+    font-size: 1.08rem;
+    font-weight: 1000;
+    overflow-wrap: anywhere;
+}
+.ej-pos-translation {
+    color: #718096;
+    font-size: .78rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+.ej-pos-example {
+    margin: 4px 0 0;
+    color: #526277;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.ej-pos-example strong { color: #287c0b; }
+.ej-pos-card .ej-audio-button { margin-top: 2px; }
+.ej-pos-rule {
+    margin: 16px 0;
+    padding: 14px 15px;
+    border: 1px solid #cceafa;
+    border-radius: 14px;
+    background: #f0faff;
+    color: #385b70;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+.ej-pos-rule strong { color: #176f9f; }
+.ej-pos-tip {
+    margin: 15px 0;
+    padding: 14px 15px;
+    border: 1px solid #ccebb9;
+    border-radius: 14px;
+    background: #f5fff0;
+    color: #526b49;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+.ej-pos-tip strong { color: #287c0b; }
+.ej-pos-table-wrap {
+    margin: 16px 0 20px;
+    overflow-x: auto;
+    border: 1px solid #e1eaf2;
+    border-radius: 14px;
+    background: #fff;
+}
+.ej-pos-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #42536a;
+    font-size: .84rem;
+    text-align: left;
+}
+.ej-pos-table th {
+    padding: 11px 12px;
+    background: #f0f6fb;
+    color: #51647b;
+    font-size: .72rem;
+    font-weight: 1000;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.ej-pos-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+.ej-pos-table td strong { color: #287c0b; font-size: .95rem; }
+.ej-pos-contrast {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+.ej-pos-contrast-item {
+    padding: 13px;
+    border: 1px solid #dce9f2;
+    border-radius: 13px;
+    background: #fbfdff;
+}
+.ej-pos-contrast-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #287c0b;
+    font-size: .92rem;
+}
+.ej-pos-contrast-item span {
+    color: #617286;
+    font-size: .8rem;
+    line-height: 1.5;
+}
+.ej-pos-audio-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 12px 14px;
+    border: 1px solid #e1eaf2;
+    border-radius: 13px;
+    background: #fbfdff;
+    color: #617286;
+    font-size: .82rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+.ej-pos-quiz-options { grid-template-columns: 1fr; }
+.ej-pos-quiz-options .ej-answer-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+@media (max-width: 850px) {
+    .ej-pos-grid { gap: 8px; }
+    .ej-pos-card { padding: 12px 8px 11px; }
+}
+@media (max-width: 650px) {
+    .ej-pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ej-pos-card { padding: 11px 7px 10px; }
+    .ej-pos-form { font-size: .98rem; }
+    .ej-pos-owner { font-size: .62rem; }
+    .ej-pos-contrast { grid-template-columns: 1fr; }
+    .ej-pos-table { font-size: .78rem; }
+    .ej-pos-table th, .ej-pos-table td { padding: 9px 8px; }
+}
+    </style>
+</head>
+<body>
+    <div id="mission-app"></div>
+    <script type="module">
+import {
+    getCachedMissionSession,
+    loginMissionUser,
+    loadMissionSettings,
+    recordMissionResult
+} from "./components/config.js";
+import {
+    mountMissionLayout,
+    setMissionUser,
+    setMissionReward,
+    setMissionProgress,
+    setArtie,
+    setMissionContent,
+    showMissionDialog
+} from "./components/layout.js";
+import { playGoogleTTS } from "./components/tts.js";
+import { playAnswerSound } from "./components/feedback.js";
+
+const MISSION_NAME = "Possessives";
+const MISSION_NUMBER = "07";
+const TOTAL_QUESTIONS = 9;
+const DEFAULT_REQUIRED_SCORE = 80;
+
+const lessons = [
+    {
+        title: "Possessive 's",
+        portuguese: "Indicar posse com apóstrofo",
+        kicker: "LESSON 1 • POSSESSIVE 'S",
+        intro: "Usamos o apóstrofo + s para mostrar que algo pertence a alguém. Primeiro aparece o dono; depois, aquilo que pertence a ele.",
+        rule: "Com um dono no singular, acrescentamos <strong>'s</strong>: <strong>Maria's book</strong> (o livro da Maria). Quando o dono é plural e já termina em <strong>-s</strong>, colocamos apenas o apóstrofo depois do s: <strong>the students' classroom</strong> (a sala dos estudantes).",
+        tip: "Observe a posição: <strong>owner + 's + object</strong>. Em <em>the girl's bag</em>, a palavra girl indica quem é a dona da bolsa.",
+        artie: "Vamos aprender a mostrar quem é o dono de cada objeto! Observe a posição do apóstrofo e ouça os exemplos.",
+        examples: [
+            { owner: "MARIA + BOOK", form: "Maria's book", translation: "O livro da Maria", example: "This is Maria's book." },
+            { owner: "THE BOY + BIKE", form: "The boy's bike", translation: "A bicicleta do menino", example: "The boy's bike is blue." },
+            { owner: "THE STUDENTS + CLASSROOM", form: "The students' classroom", translation: "A sala dos estudantes", example: "The students' classroom is big." }
+        ]
+    },
+    {
+        title: "Possessive adjectives",
+        portuguese: "Adjetivos possessivos",
+        kicker: "LESSON 2 • POSSESSIVE ADJECTIVES",
+        intro: "Os adjetivos possessivos mostram a quem algo pertence. Eles vêm antes de um substantivo, como book, house, pencil ou family.",
+        rule: "Use <strong>my, your, his, her, its, our</strong> e <strong>their</strong> antes do nome do objeto ou pessoa. Eles acompanham o substantivo: <strong>my book</strong>, <strong>her pencil</strong>, <strong>their house</strong>.",
+        tip: "<strong>His</strong> está relacionado a he; <strong>her</strong>, a she; e <strong>their</strong>, a they. <strong>Its</strong> indica posse de um animal ou coisa. Não confunda <em>its</em> (posse) com <em>it's</em> (it is / it has).",
+        artie: "Agora vamos escolher a palavra de posse de acordo com quem é o dono. Lembre-se: o adjetivo possessivo sempre acompanha um substantivo.",
+        examples: [
+            { owner: "I", form: "MY", translation: "meu / minha", example: "My notebook is blue." },
+            { owner: "YOU", form: "YOUR", translation: "seu / sua", example: "Your pencil is here." },
+            { owner: "HE", form: "HIS", translation: "dele / seu", example: "His backpack is black." },
+            { owner: "SHE", form: "HER", translation: "dela / sua", example: "Her book is new." },
+            { owner: "IT", form: "ITS", translation: "dele / dela (animal ou coisa)", example: "The dog is with its toy." },
+            { owner: "WE", form: "OUR", translation: "nosso / nossa", example: "Our school is big." },
+            { owner: "THEY", form: "THEIR", translation: "deles / delas", example: "Their house is beautiful." }
+        ]
+    },
+    {
+        title: "Possessive pronouns",
+        portuguese: "Pronomes possessivos",
+        kicker: "LESSON 3 • POSSESSIVE PRONOUNS",
+        intro: "Os pronomes possessivos também indicam posse, mas substituem o substantivo. Por isso, podem aparecer sozinhos, sem book, pencil ou outro nome depois deles.",
+        rule: "Compare: <strong>This is my book.</strong> (Este é meu livro.) e <strong>This book is mine.</strong> (Este livro é meu.) Depois do verbo, usamos o pronome possessivo sem repetir o substantivo.",
+        tip: "Os pares são: <strong>my → mine</strong>, <strong>your → yours</strong>, <strong>his → his</strong>, <strong>her → hers</strong>, <strong>our → ours</strong> e <strong>their → theirs</strong>. Perceba que o adjetivo acompanha um substantivo; o pronome o substitui.",
+        artie: "Última lição! Agora vamos trocar expressões como my book por mine. O pronome aparece sozinho e evita repetir o objeto.",
+        examples: [
+            { owner: "I → MY", form: "MINE", translation: "meu / minha", example: "This book is mine." },
+            { owner: "YOU → YOUR", form: "YOURS", translation: "seu / sua", example: "The blue bag is yours." },
+            { owner: "HE → HIS", form: "HIS", translation: "dele", example: "The black phone is his." },
+            { owner: "SHE → HER", form: "HERS", translation: "dela", example: "The red notebook is hers." },
+            { owner: "WE → OUR", form: "OURS", translation: "nosso / nossa", example: "This classroom is ours." },
+            { owner: "THEY → THEIR", form: "THEIRS", translation: "deles / delas", example: "Those books are theirs." }
+        ]
+    }
+];
+
+const questions = [
+    {
+        lessonIndex: 0,
+        category: "POSSESSIVE 'S",
+        prompt: "The book belongs to Maria. It is ______.",
+        options: ["Maria's book", "Marias book", "Marias' book"],
+        answer: "Maria's book",
+        explanation: "Para indicar que o livro pertence a Maria, acrescentamos 's ao nome: Maria's book."
+    },
+    {
+        lessonIndex: 0,
+        category: "POSSESSIVE 'S",
+        prompt: "The classroom belongs to the students. It is the ______.",
+        options: ["students' classroom", "student's classroom", "students's classroom"],
+        answer: "students' classroom",
+        explanation: "Students já está no plural e termina em -s. Por isso, acrescentamos apenas o apóstrofo: students'."
+    },
+    {
+        lessonIndex: 0,
+        category: "POSSESSIVE 'S",
+        prompt: "Which sentence is correct?",
+        options: ["This is Pedro's pencil.", "This is Pedros pencil.", "This is Pedro pencil."],
+        answer: "This is Pedro's pencil.",
+        explanation: "O apóstrofo + s depois de Pedro indica que o lápis pertence a ele."
+    },
+    {
+        lessonIndex: 1,
+        category: "POSSESSIVE ADJECTIVES",
+        prompt: "I have a sister. ______ name is Julia.",
+        options: ["Her", "His", "Their"],
+        answer: "Her",
+        explanation: "Her é o adjetivo possessivo relacionado a she. Ele vem antes do substantivo name."
+    },
+    {
+        lessonIndex: 1,
+        category: "POSSESSIVE ADJECTIVES",
+        prompt: "We live here. This is ______ house.",
+        options: ["our", "ours", "us"],
+        answer: "our",
+        explanation: "Our significa nosso/nossa e acompanha o substantivo house. Ours é pronome e não vem antes de house."
+    },
+    {
+        lessonIndex: 1,
+        category: "POSSESSIVE ADJECTIVES",
+        prompt: "The dog is playing with ______ toy.",
+        options: ["its", "it's", "it"],
+        answer: "its",
+        explanation: "Its indica posse de um animal ou coisa. It's é a forma contraída de it is ou it has."
+    },
+    {
+        lessonIndex: 2,
+        category: "POSSESSIVE PRONOUNS",
+        prompt: "This backpack belongs to me. It is ______.",
+        options: ["mine", "my", "me"],
+        answer: "mine",
+        explanation: "Mine substitui my backpack. O pronome aparece sozinho, sem repetir a palavra backpack."
+    },
+    {
+        lessonIndex: 2,
+        category: "POSSESSIVE PRONOUNS",
+        prompt: "That phone belongs to Lucas. It is ______.",
+        options: ["his", "him", "he"],
+        answer: "his",
+        explanation: "His é o pronome possessivo usado para indicar que o telefone pertence a Lucas."
+    },
+    {
+        lessonIndex: 2,
+        category: "POSSESSIVE PRONOUNS",
+        prompt: "These books belong to Ana and me. They are ______.",
+        options: ["ours", "our", "us"],
+        answer: "ours",
+        explanation: "Ours significa nosso/nossa e substitui a expressão our books. Não colocamos o substantivo depois do pronome."
+    }
+];
+
+let studentSession = null;
+let missionSettings = {
+    registered: false,
+    missionScore: null,
+    alreadyAttempted: false,
+    completed: false,
+    failed: false
+};
+let questionIndex = 0;
+let correctAnswers = 0;
+let answeredQuestions = 0;
+let audioBusy = false;
+
+function shuffleArray(items) {
+    const shuffled = items.slice();
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        const temporary = shuffled[index];
+        shuffled[index] = shuffled[randomIndex];
+        shuffled[randomIndex] = temporary;
+    }
+    return shuffled;
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[character];
+    });
+}
+
+function updateProgress(label) {
+    const percent = Math.round((answeredQuestions / TOTAL_QUESTIONS) * 100);
+    setMissionProgress(label, answeredQuestions, TOTAL_QUESTIONS, percent);
+}
+
+function getRequiredScore() {
+    const configured = Number(missionSettings.missionScore);
+    return missionSettings.registered && Number.isFinite(configured) && configured > 0
+        ? configured
+        : DEFAULT_REQUIRED_SCORE;
+}
+
+function getMissionNotice() {
+    if (!missionSettings.registered) {
+        return '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">ℹ️</span><span>Esta missão ainda não foi cadastrada na tabela <strong>missions</strong>. Você pode estudar e praticar, mas a conclusão só será registrada depois que “Possessives” for adicionada ao banco de dados.</span></div>';
+    }
+    if (missionSettings.alreadyAttempted) {
+        return '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">🔁</span><span>Você já tentou ou concluiu esta missão. Pode revisar e praticar novamente, mas a recompensa de duas estrelas só pode ser recebida uma vez.</span></div>';
+    }
+    return "";
+}
+
+function renderLoginScreen() {
+    setMissionProgress("LOGIN", 0, TOTAL_QUESTIONS, 0);
+    setArtie("Hi! Entre com seu usuário do EnglishJourney. Se você já fez login no site, eu reconhecerei sua sessão automaticamente.", "artie_waving_ClosedEyes_smiling.png");
+
+    setMissionContent(
+        '<span class="ej-kicker">WELCOME TO ENGLISHJOURNEY</span>' +
+        '<h1 class="ej-screen-title">Let’s learn possessives!</h1>' +
+        '<p class="ej-screen-copy">Entre com o mesmo usuário e senha que você utiliza no EnglishJourney para começar a missão <strong>Possessives</strong>.</p>' +
+        '<form id="mission-login-form" class="ej-login-form">' +
+            '<label>Username<input id="mission-login-username" name="username" type="text" autocomplete="username" required></label>' +
+            '<label>Password<input id="mission-login-password" name="password" type="password" autocomplete="current-password" required></label>' +
+            '<p id="mission-login-feedback" class="ej-login-feedback" role="alert"></p>' +
+            '<button class="ej-primary-button" type="submit">Start mission <span aria-hidden="true">→</span></button>' +
+        '</form>'
+    );
+
+    const form = document.getElementById("mission-login-form");
+    form?.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const feedback = document.getElementById("mission-login-feedback");
+        const username = document.getElementById("mission-login-username")?.value;
+        const password = document.getElementById("mission-login-password")?.value;
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Signing in...";
+        }
+        if (feedback) feedback.textContent = "";
+
+        const result = await loginMissionUser(username, password);
+        if (!result.session) {
+            if (feedback) feedback.textContent = result.error || "Não foi possível entrar.";
+            if (button) {
+                button.disabled = false;
+                button.innerHTML = 'Start mission <span aria-hidden="true">→</span>';
+            }
+            return;
+        }
+        await startMission(result.session);
+    });
+}
+
+async function startMission(session) {
+    studentSession = session;
+    setMissionUser(session);
+    setArtie("Welcome! Vamos aprender três formas de indicar posse em inglês: possessive 's, adjetivos possessivos e pronomes possessivos.", "artie_smiling_holding_chin.png");
+
+    try {
+        missionSettings = await loadMissionSettings(MISSION_NAME, session.username);
+    } catch (error) {
+        console.error("Não foi possível carregar a configuração da missão:", error);
+        missionSettings = {
+            registered: false,
+            missionScore: null,
+            alreadyAttempted: false,
+            completed: false,
+            failed: false
+        };
+    }
+
+    setMissionReward(
+        missionSettings.completed,
+        missionSettings.failed,
+        missionSettings.registered && Number(missionSettings.missionScore) > 0
+    );
+    renderLesson(0);
+}
+
+function bindAudioButtons() {
+    document.querySelectorAll("#mission-content [data-say]").forEach(function(button) {
+        button.addEventListener("click", async function() {
+            if (audioBusy || button.disabled) return;
+            audioBusy = true;
+            const audioButtons = Array.from(document.querySelectorAll("#mission-content [data-say]"));
+            audioButtons.forEach(function(audioButton) {
+                audioButton.disabled = true;
+                if (audioButton === button) {
+                    audioButton.classList.add("is-loading");
+                    audioButton.setAttribute("aria-busy", "true");
+                    audioButton.innerHTML = '<i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i>';
+                }
+            });
+            try {
+                await playGoogleTTS(button.dataset.say);
+            } catch (error) {
+                console.error("Não foi possível reproduzir o áudio:", error);
+            } finally {
+                audioButtons.forEach(function(audioButton) {
+                    audioButton.disabled = false;
+                    if (audioButton === button) {
+                        audioButton.classList.remove("is-loading");
+                        audioButton.removeAttribute("aria-busy");
+                        audioButton.innerHTML = "🔊";
+                    }
+                });
+                audioBusy = false;
+            }
+        });
+    });
+}
+
+function renderPossessiveCard(example) {
+    return '<article class="ej-pos-card">' +
+        '<span class="ej-pos-owner">' + escapeHtml(example.owner) + '</span>' +
+        '<strong class="ej-pos-form">' + escapeHtml(example.form) + '</strong>' +
+        '<span class="ej-pos-translation">' + escapeHtml(example.translation) + '</span>' +
+        '<p class="ej-pos-example">' + escapeHtml(example.example) + '</p>' +
+        '<button class="ej-audio-button" type="button" data-say="' + escapeHtml(example.form) + '" aria-label="Ouvir ' + escapeHtml(example.form) + '">🔊</button>' +
+    '</article>';
+}
+
+function renderLesson(lessonIndex) {
+    const lesson = lessons[lessonIndex];
+    const cards = lesson.examples.map(renderPossessiveCard).join("");
+
+    updateProgress("LESSON " + (lessonIndex + 1) + "/3 • " + lesson.portuguese.toUpperCase());
+    setArtie(lesson.artie, "artie_smiling_pointing_right.png");
+
+    let extraContent = "";
+    if (lessonIndex === 0) {
+        extraContent =
+            '<div class="ej-pos-contrast">' +
+                '<div class="ej-pos-contrast-item"><strong>Singular owner</strong><span>the girl<strong>' + "'s" + '</strong> bag<br>Uma dona: acrescentamos apóstrofo + s.</span></div>' +
+                '<div class="ej-pos-contrast-item"><strong>Plural ending in -s</strong><span>the student<strong>' + "s'" + '</strong> books<br>Vários estudantes: acrescentamos apenas o apóstrofo.</span></div>' +
+            '</div>';
+    } else if (lessonIndex === 1) {
+        extraContent =
+            '<div class="ej-pos-table-wrap"><table class="ej-pos-table">' +
+                '<thead><tr><th>Subject pronoun</th><th>Possessive adjective</th><th>Example</th></tr></thead>' +
+                '<tbody>' +
+                    '<tr><td>I</td><td><strong>my</strong></td><td>my book</td></tr>' +
+                    '<tr><td>You</td><td><strong>your</strong></td><td>your pencil</td></tr>' +
+                    '<tr><td>He</td><td><strong>his</strong></td><td>his bag</td></tr>' +
+                    '<tr><td>She</td><td><strong>her</strong></td><td>her notebook</td></tr>' +
+                    '<tr><td>It</td><td><strong>its</strong></td><td>its toy</td></tr>' +
+                    '<tr><td>We</td><td><strong>our</strong></td><td>our school</td></tr>' +
+                    '<tr><td>They</td><td><strong>their</strong></td><td>their house</td></tr>' +
+                '</tbody>' +
+            '</table></div>';
+    } else {
+        extraContent =
+            '<div class="ej-pos-table-wrap"><table class="ej-pos-table">' +
+                '<thead><tr><th>Possessive adjective</th><th>Possessive pronoun</th><th>Example</th></tr></thead>' +
+                '<tbody>' +
+                    '<tr><td>my</td><td><strong>mine</strong></td><td>The book is mine.</td></tr>' +
+                    '<tr><td>your</td><td><strong>yours</strong></td><td>The pencil is yours.</td></tr>' +
+                    '<tr><td>his</td><td><strong>his</strong></td><td>The bag is his.</td></tr>' +
+                    '<tr><td>her</td><td><strong>hers</strong></td><td>The notebook is hers.</td></tr>' +
+                    '<tr><td>our</td><td><strong>ours</strong></td><td>The school is ours.</td></tr>' +
+                    '<tr><td>their</td><td><strong>theirs</strong></td><td>The house is theirs.</td></tr>' +
+                '</tbody>' +
+            '</table></div>' +
+            '<div class="ej-pos-contrast">' +
+                '<div class="ej-pos-contrast-item"><strong>Possessive adjective + noun</strong><span>This is <strong>my book</strong>.<br>Este é meu livro.</span></div>' +
+                '<div class="ej-pos-contrast-item"><strong>Possessive pronoun alone</strong><span>This book is <strong>mine</strong>.<br>Este livro é meu.</span></div>' +
+            '</div>';
+    }
+
+    setMissionContent(
+        '<span class="ej-kicker">' + lesson.kicker + '</span>' +
+        '<h1 class="ej-screen-title">' + lesson.title + '</h1>' +
+        '<p class="ej-screen-copy">' + lesson.intro + '</p>' +
+        getMissionNotice() +
+        '<p class="ej-section-label">' + lesson.portuguese + '</p>' +
+        '<div class="ej-pos-grid">' + cards + '</div>' +
+        extraContent +
+        '<div class="ej-pos-rule"><strong>Remember:</strong> ' + lesson.rule + '</div>' +
+        '<div class="ej-pos-tip"><strong>Tip:</strong> ' + lesson.tip + '</div>' +
+        '<div class="ej-pos-audio-note"><span aria-hidden="true">🔊</span><span>Toque nos alto-falantes para ouvir os exemplos em inglês. Repita as frases em voz alta.</span></div>' +
+        '<div class="ej-button-row"><button id="start-possessive-questions" class="ej-primary-button" type="button">' +
+            (lessonIndex === 0 ? 'Let’s practice!' : 'Practice this lesson!') +
+            ' <span aria-hidden="true">→</span></button></div>'
+    );
+
+    bindAudioButtons();
+    document.getElementById("start-possessive-questions")?.addEventListener("click", function() {
+        questionIndex = lessonIndex * 3;
+        renderQuestion();
+    });
+}
+
+function renderQuestion() {
+    const question = questions[questionIndex];
+    const options = shuffleArray(question.options).map(function(option) {
+        return '<button class="ej-answer-option" type="button" data-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + '</button>';
+    }).join("");
+
+    updateProgress("PRACTICE • LESSON " + (question.lessonIndex + 1) + "/3");
+    setArtie(
+        question.lessonIndex === 0
+            ? "Observe quem é o dono e confira onde o apóstrofo deve aparecer."
+            : question.lessonIndex === 1
+                ? "Identifique quem é o dono e escolha o adjetivo possessivo antes do substantivo."
+                : "Lembre-se: o pronome possessivo substitui o substantivo e aparece sozinho.",
+        "artie_standing_smiling.png"
+    );
+
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE • ' + question.category + '</span>' +
+        '<h1 class="ej-screen-title">Test your knowledge!</h1>' +
+        '<p class="ej-screen-copy">Leia a frase e escolha uma das três alternativas. A explicação aparecerá depois da resposta.</p>' +
+        '<section class="ej-quiz-card">' +
+            '<p class="ej-question-number">QUESTION ' + String(questionIndex + 1).padStart(2, "0") + ' / ' + TOTAL_QUESTIONS + '</p>' +
+            '<span class="ej-world-category">' + question.category + '</span>' +
+            '<h2 class="ej-question-title">' + question.prompt + '</h2>' +
+            '<div class="ej-answer-list ej-pos-quiz-options" id="question-answers">' + options + '</div>' +
+            '<p id="question-feedback" class="ej-answer-feedback" aria-live="polite"></p>' +
+            '<div class="ej-button-row"><button id="question-next" class="ej-primary-button" type="button" hidden disabled>' +
+                (questionIndex === TOTAL_QUESTIONS - 1
+                    ? 'Finish mission'
+                    : questionIndex % 3 === 2
+                        ? 'Next lesson'
+                        : 'Continue') +
+                ' <span aria-hidden="true">→</span></button></div>' +
+        '</section>'
+    );
+
+    document.querySelectorAll("[data-answer]").forEach(function(button) {
+        button.addEventListener("click", function() {
+            const allOptions = Array.from(document.querySelectorAll("[data-answer]"));
+            if (allOptions.some(function(option) { return option.disabled; })) return;
+
+            const correct = button.dataset.answer === question.answer;
+            allOptions.forEach(function(option) {
+                option.disabled = true;
+                if (option.dataset.answer === question.answer) option.classList.add("is-correct");
+            });
+            if (!correct) button.classList.add("is-wrong");
+
+            playAnswerSound(correct);
+            answeredQuestions += 1;
+            if (correct) {
+                correctAnswers += 1;
+                setArtie("Excellent! Você encontrou a resposta correta.", "artie_smiling_happy_clenched_fists.png");
+            } else {
+                setArtie("Almost! Leia a explicação e observe novamente a regra de posse.", "artie_smiling_holding_chin.png");
+            }
+
+            const feedback = document.getElementById("question-feedback");
+            if (feedback) feedback.textContent = (correct ? "Correct! " : "Not quite. ") + question.explanation;
+            updateProgress("PRACTICE • " + question.category);
+
+            const next = document.getElementById("question-next");
+            if (next) {
+                next.hidden = false;
+                next.disabled = false;
+            }
+        });
+    });
+
+    document.getElementById("question-next")?.addEventListener("click", function() {
+        if (questionIndex < TOTAL_QUESTIONS - 1) {
+            questionIndex += 1;
+            if (questionIndex % 3 === 0) {
+                renderLesson(questions[questionIndex].lessonIndex);
+            } else {
+                renderQuestion();
+            }
+        } else {
+            finishAssessment();
+        }
+    });
+}
+
+function resetMission() {
+    questionIndex = 0;
+    correctAnswers = 0;
+    answeredQuestions = 0;
+    renderLesson(0);
+}
+
+function renderRetryScreen(score, target) {
+    updateProgress("REVIEW");
+    setArtie("Você está perto! Revise as três lições sobre posse e tente mais uma vez.", "artie_smiling_holding_chin.png");
+    setMissionContent(
+        '<span class="ej-kicker">KEEP PRACTICING</span>' +
+        '<h1 class="ej-screen-title">Good effort!</h1>' +
+        '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões e alcançou <strong>' + score + '%</strong>. A meta desta missão é <strong>' + target + '%</strong>.</p>' +
+        '<div class="ej-score-summary">' +
+            '<div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div>' +
+            '<div class="ej-summary-item"><strong>' + score + '%</strong><span>Your score</span></div>' +
+            '<div class="ej-summary-item"><strong>' + target + '%</strong><span>Mission goal</span></div>' +
+        '</div>' +
+        '<div class="ej-info-strip"><span aria-hidden="true">💡</span><span>Revise o uso de possessive ' + "'s" + ', os adjetivos possessivos e os pronomes possessivos. Depois, refaça os exercícios.</span></div>' +
+        '<div class="ej-button-row"><button id="retry-mission" class="ej-primary-button" type="button">Review and try again <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("retry-mission")?.addEventListener("click", resetMission);
+}
+
+async function finishAssessment() {
+    const score = Math.round((correctAnswers / TOTAL_QUESTIONS) * 100);
+    const target = getRequiredScore();
+    updateProgress("COMPLETED");
+
+    if (score < target) {
+        renderRetryScreen(score, target);
+        return;
+    }
+
+    setArtie("You did it! Você concluiu as três lições sobre posse. Vamos conferir o registro da missão.", "artie_smiling_happy_clenched_fists.png");
+
+    if (!missionSettings.registered) {
+        renderUnregisteredResult(score);
+        return;
+    }
+    if (missionSettings.alreadyAttempted) {
+        renderAlreadyAttemptedResult(score);
+        return;
+    }
+
+    let result = null;
+    let error = null;
+    try {
+        result = await recordMissionResult(MISSION_NAME, studentSession.username, "done");
+    } catch (caughtError) {
+        error = caughtError;
+        console.error("Erro ao registrar a conclusão da missão:", caughtError);
+    }
+
+    if (result && result.recorded) {
+        missionSettings.alreadyAttempted = true;
+        missionSettings.completed = true;
+        missionSettings.failed = false;
+        setMissionReward(true, false);
+        setMissionContent(
+            '<span class="ej-kicker">MISSION COMPLETED</span>' +
+            '<h1 class="ej-screen-title">Congratulations! 🎉</h1>' +
+            '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões, alcançou <strong>' + score + '%</strong> e recebeu <strong>+2 estrelas</strong> na sua conta!</p>' +
+            '<div class="ej-score-summary"><div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div><div class="ej-summary-item"><strong>' + score + '%</strong><span>Final score</span></div><div class="ej-summary-item"><strong>+2 ⭐</strong><span>Reward</span></div></div>'
+        );
+        window.setTimeout(function() {
+            window.parent.postMessage({
+                type: "ENGLISHJOURNEY_MISSION_COMPLETED",
+                missionName: MISSION_NAME
+            }, window.location.origin);
+        }, 1600);
+        return;
+    }
+
+    let message = "Não foi possível registrar a conclusão. Tente novamente.";
+    if (error) {
+        message = error.message || message;
+    } else if (result && result.reason === "already-attempted") {
+        message = "Você já tentou ou concluiu esta missão. A recompensa de duas estrelas só pode ser recebida uma vez.";
+    } else if (result && result.reason === "user-ambiguous") {
+        message = "Encontramos mais de um cadastro com este usuário. Peça ao professor para corrigir o cadastro.";
+    } else if (result && result.reason === "mission-not-registered") {
+        message = "Esta missão ainda não foi cadastrada na tabela missions.";
+    } else if (result && result.recorded === false) {
+        message = "Não foi possível registrar a conclusão (" + (result.reason || "erro desconhecido") + ").";
+    }
+
+    showMissionDialog({
+        title: "Almost there!",
+        message: message + " Seu resultado foi " + score + "%. Você pode revisar a lição e tentar novamente.",
+        buttonText: "Review",
+        tone: "warning",
+        onAction: resetMission
+    });
+}
+
+function renderUnregisteredResult(score) {
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE COMPLETED</span>' +
+        '<h1 class="ej-screen-title">Well done! ⭐</h1>' +
+        '<p class="ej-screen-copy">Você acertou <strong>' + correctAnswers + ' de ' + TOTAL_QUESTIONS + '</strong> questões e alcançou <strong>' + score + '%</strong>. O conteúdo foi concluído, mas esta missão ainda não está cadastrada no banco de dados; por isso, as estrelas não puderam ser registradas.</p>' +
+        '<div class="ej-info-strip ej-warning-strip"><span aria-hidden="true">ℹ️</span><span>Quando “Possessives” for adicionada à tabela missions, a conclusão poderá ser registrada normalmente.</span></div>' +
+        '<div class="ej-button-row"><button id="review-unregistered" class="ej-primary-button" type="button">Review lessons <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("review-unregistered")?.addEventListener("click", resetMission);
+}
+
+function renderAlreadyAttemptedResult(score) {
+    setMissionContent(
+        '<span class="ej-kicker">PRACTICE COMPLETED</span>' +
+        '<h1 class="ej-screen-title">Great review! 🎉</h1>' +
+        '<p class="ej-screen-copy">Você alcançou ' + score + '% e revisou o conteúdo. A missão já foi tentada ou concluída anteriormente, então esta repetição não gera novas estrelas.</p>' +
+        '<div class="ej-score-summary"><div class="ej-summary-item"><strong>' + correctAnswers + ' / ' + TOTAL_QUESTIONS + '</strong><span>Correct answers</span></div><div class="ej-summary-item"><strong>' + score + '%</strong><span>Review score</span></div></div>' +
+        '<div class="ej-button-row"><button id="review-completed" class="ej-primary-button" type="button">Review lessons <span aria-hidden="true">→</span></button></div>'
+    );
+    document.getElementById("review-completed")?.addEventListener("click", resetMission);
+}
+
+mountMissionLayout({ missionNumber: MISSION_NUMBER });
+
+const cachedSession = getCachedMissionSession();
+if (cachedSession) {
+    startMission(cachedSession);
+} else {
+    renderLoginScreen();
+}
+    </script>
+</body>
+</html>
