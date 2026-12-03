@@ -156,7 +156,8 @@ export async function recordMissionResult(missionName, username, result) {
         console.error("Erro ao registrar o resultado da missão:", error);
         const status = error?.context?.status || error?.status || 0;
         if (status === 401 || status === 403) {
-            clearSession();
+            // Mantém o login principal do aluno e invalida somente o token de missão.
+            saveSession({ ...session, tcsSessionToken: null });
             throw new Error("Sua sessão expirou. Atualize a página e entre novamente para registrar a missão.");
         }
         throw new Error("Não foi possível registrar o resultado da missão. Tente novamente.");
