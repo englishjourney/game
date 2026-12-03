@@ -14,6 +14,7 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 | 04 | Prices — money, penny, coin, cash, cards, voucher, currency e vocabulário de compras | Perguntar e responder preços, formas de pagamento e compreensão de uma conversa no supermercado |
 | 05 | Countries and Nationalities — continentes, países e gentílicos em inglês | Reconhecer continentes, associar países às nacionalidades e usar *from* para indicar origem |
 | 06 | Colors — cores primárias, secundárias e terciárias | Reconhecer nomes de cores em inglês e compreender misturas no modelo tradicional de tintas |
+| 07 | Possessives — posse, proprietários, objetos e relações | Possessive 's, possessive adjectives e possessive pronouns |
 | 07 | Places in town — lugares da cidade e serviços | There is / there are e preposições de lugar |
 | 08 | Food & meals — alimentos, bebidas e refeições | Countable / uncountable nouns, some / any |
 | 09 | People & descriptions — personalidade, aparência e características | Adjectives, equatives e comparatives |
@@ -74,6 +75,14 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 - Exercício 3: três questões sobre a mistura de uma cor primária com uma cor secundária vizinha.
 - Desafio final: Colors Battle Royale, incorporado em iframe a partir de `otherGames/colors.html`. O jogo inicia automaticamente quando incorporado e sinaliza a vitória à missão. É recreativo e não concede score ou estrelas extras.
 - A avaliação possui nove questões, usa `mission_score` da tabela `missions` (30% cadastrado para esta missão) e concede as duas estrelas da plataforma somente após a avaliação aprovada, a vitória no jogo e o registro transacional único.
+
+## Missão 07 — Possessives
+
+- Lição 1: uso de possessive 's para indicar posse, com proprietários no singular (*Maria's book*) e plurais terminados em -s (*the students' classroom*).
+- Lição 2: possessive adjectives — my, your, his, her, its, our e their; posição antes do substantivo e diferença entre its e it's.
+- Lição 3: possessive pronouns — mine, yours, his, hers, ours e theirs; substituição do substantivo e contraste entre *my book* e *mine*.
+- Prática: nove questões de múltipla escolha, três para cada lição, com explicação após cada resposta e efeitos sonoros de acerto/erro.
+- A avaliação usa a meta de 80% cadastrada em `mission_score`; a conclusão aprovada concede duas estrelas uma única vez por aluno.
 
 ## Organização dos documentos
 
