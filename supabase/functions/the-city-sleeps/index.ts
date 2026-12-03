@@ -1163,6 +1163,23 @@ async function getState(user: any, body: any) {
 
 async function dispatch(action: string, body: any, user: any) {
   switch (action) {
+    case "record_mission_result": {
+      const missionName = String(requireValue(body.missionName, "Mission name is required.")).trim();
+      const result = String(requireValue(body.result, "Mission result is required.")).trim();
+      if (result !== "done" && result !== "fail") {
+        throw new GameError("Invalid mission result.", 400);
+      }
+      const { data, error } = await db.rpc("record_mission_result", {
+        p_mission_name: missionName,
+        p_username: user.username,
+        p_result: result,
+      });
+      if (error) {
+        console.error("Mission result RPC failed:", error);
+        throw new GameError("The mission result could not be saved. Please try again.", 500);
+      }
+      return data || { recorded: false, reason: "empty-response", earnedStars: 0 };
+    }
     case "list_rooms": return await listRooms();
     case "create_room": return await createRoom(user, body);
     case "join_room": return await joinRoom(user, body);
