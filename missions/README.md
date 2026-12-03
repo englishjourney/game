@@ -86,7 +86,7 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 
 ## Organização dos documentos
 
-- Um documento por missão, com numeração no início do nome: \`01-days-of-a-week\`, \`02-months-of-the-year\`, \`03-alphabet-and-numbers\`, \`04-prices\` e assim por diante.
+- Um documento por missão, com numeração no início do nome: `01-days-of-a-week`, `02-months-of-the-year`, `03-alphabet-and-numbers`, `04-prices`, `05-countries-and-nationalities`, `06-colors`, `07-possessives` e assim por diante.
 - Cada documento deve informar objetivo, vocabulário-alvo, explicação gramatical curta, exemplos contextualizados e atividade de aplicação.
 - A dificuldade deve crescer de forma gradual: reconhecer e compreender, praticar com apoio e, por fim, aplicar em contexto.
 - Os jogos de \`otherGames/\` ficam separados da trilha curricular e servem como atividades de diversão.
