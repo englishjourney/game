@@ -33,8 +33,8 @@ Cada etapa combina um campo de vocabulário com um objetivo gramatical. A trilha
 - A recompensa é única por aluno e por missão. Uma conclusão ou tentativa já registrada em \`done\` ou \`fail\` não concede novamente as estrelas.
 - A coluna \`mission_score\` define apenas a meta de pontuação dentro do jogo da missão; ela não é somada a \`users.score\`.
 - Na missão 02, o jogo da memória contém 24 cartas (12 números e 12 meses), concede 10 pontos por par e exige encontrar os 12 pares; o resultado final é 120 pontos e a meta cadastrada é 100.
-- As missões devem registrar o resultado usando \`recordMissionResult()\` de \`components/config.js\`, que chama a função transacional \`record_mission_result\` no Supabase.
-- A função transacional impede recompensas duplicadas por reenvio ou chamadas simultâneas. O fluxo atual, porém, ainda usa a sessão legada armazenada no navegador; para impedir também chamadas manuais forjadas, a conclusão deverá ser validada por autenticação Supabase/Edge Function no servidor.
+- As missões registram o resultado por `recordMissionResult()` em `components/config.js`. A função usa um token temporário criado após validar usuário e senha, envia a conclusão à Edge Function `the-city-sleeps` e só o servidor chama o RPC transacional `record_mission_result` com a identidade validada do aluno. O RPC não fica disponível diretamente ao papel público `anon`.
+- A função transacional impede recompensas duplicadas por reenvio ou chamadas simultâneas. Sessões sem token válido precisam ser renovadas com novo login antes do registro da missão.
 
 ## Padrão de efeitos sonoros de resposta
 
